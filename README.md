@@ -5,27 +5,38 @@ repertoires, and the two pre-registered checks that decide whether the repertoir
 worth modelling.
 
 Lamprey antigen receptors are built by copying short modules out of a genomic cassette
-library and stacking them, so a receptor is naturally a short sequence of module tokens
-rather than a long sequence of residues. Zia et al. (Front Immunol 2024;15:1427075)
+library and stacking them, so a receptor is naturally a short sequence of module tokens,
+not a long sequence of residues. Zia et al. (Front Immunol 2024;15:1427075)
 sequenced six larvae and describe the pipeline that turns reads into annotated modules,
-but do not release it. This is an implementation of that description, with every point
-where the paper is silent marked rather than guessed.
+but do not release it. This is an implementation of that description, Every point where the paper is silent is
+marked, and none of them is guessed.
 
 ## Install
 
-    pip install -e .
+    python -m venv .venv && .venv/bin/pip install -e .
 
-`segment-pfam` additionally needs HMMER on PATH and the PF00560 HMM; every other stage
-is numpy and the standard library.
+The tokenisation and estimator stages need numpy and the standard library. `model.py`,
+`train.py`, `run_matrix.py` and `sample.py` import PyTorch, so fitting or sampling the
+model needs it too. Tests run with `pytest` from the repository root.
 
 ## Use
+
+Three stages turn reads into tokens:
 
     vlrtools call-receptors --in reads.fastq --out molecules.tsv --stats s1.json
     vlrtools segment        --in molecules.tsv --out modules.tsv
     vlrtools build-vocab    --modules modules.tsv --tokens-out tokens.tsv \
                             --vocab-out vocab.tsv \
                             --holdout-animal ATAGAT --validation-animal ATTAAT
-    vlrtools gate3          --in tokens.tsv --holdout-animal ATAGAT --h0-bits 20.186
+
+The rest are run as modules, because they take a corpus and not a read file:
+
+    python -m vlrtools.build_corpus    --tokens tokens.tsv --out corpus.tsv
+    python -m vlrtools.run_matrix      --tokens corpus.tsv --out-dir out --folds ATAGAT
+    python -m vlrtools.sample          --checkpoint out/model.pt --tokens corpus.tsv \
+                                       --out generated.tsv
+    python -m vlrtools.markov_baseline --tokens corpus.tsv --holdout-animal ATAGAT \
+                                       --tune-alpha 1 0.3 0.1 0.03 0.01 0.003
 
 Every stage reads and writes TSV with a header, takes `--in` and `--out`, and never
 mutates its input. `CONTRACT.md` defines the schemas.
@@ -43,28 +54,19 @@ On the full public library, SRA run SRR29656293, 3,199,280 reads:
 
 The paper reports a mean of 2.17 LRRv per molecule with two the most frequent count.
 Mode is recovered exactly. The 0.16 shortfall is stable from 2,991 molecules to 974,254,
-so it is systematic rather than sampling, and is consistent with the published count
+so it is systematic and not a sampling effect, and is consistent with the published count
 including the terminal LRRve module which this annotator does not separate. Independently,
 protein length modulo 24 concentrates 37.4% of molecules in one residue class against
 4.2% for uniform, reproducing the paper's "multiples of approximate 24 aa" without being
 told it.
 
-## The two gates
+## A note on what is not deposited
 
-`gate2` scores agreement between the published-motif annotator and an independent
-PF00560 HMM. It corrects for phase first: PF00560 is 23 positions wide and anchors to a
-repeat core rather than a module boundary, so uncorrected boundary agreement is near zero
-even when both annotators are right. The result carries its own interpretation, including
-why the residual disagreement is a strict-versus-tolerant difference between two kinds of
-annotator rather than a defect.
-
-`gate3` bounds how much inter-slot dependence any model could exploit, using contingency
-tables and no model. It debiases against within-animal shuffles, which preserve an
-animal's inherited cassettes and destroy only which modules travel together, and against
-across-animal shuffles, whose difference gives the inherited component. It refuses to
-close the gate unless a planted-effect power calibration shows the estimator could have
-detected an effect at the margin, because the estimator attenuates downward on sparse
-tables and that is the direction that would wrongly close a gate.
+Two annotator-agreement checks and an inter-slot mutual information bound were run during
+development and are described in `DEVIATIONS.md`. Their code is not deposited, because no
+number in the manuscript rests on them and one of the three is recorded there as a
+methodologically wrong first attempt. The checks that the manuscript does rely on are all
+in `paper_workspace/`.
 
 ## Honesty notes
 
@@ -121,12 +123,12 @@ python paper_workspace/fig_schematic.py --out paper_workspace/figures
 ```
 
 `collect_*.py` and `score_generated.py` read `results/` and write the `results_*.json` files
-that `figures.py` plots, so a figure cannot drift from the number in the text. The
-model-free estimates in `modelfree_results.py` and the germline control in `controls.py`
-additionally need the tokenised corpora, which are deposited separately for size.
+that `figures.py` plots, so a figure cannot drift from the number in the text.
+`modelfree_results.py` and `controls.py` also need the tokenised corpora, which are too
+large to deposit here.
 
 ### What is not here
 
 The tokenised corpora and the raw reads. Reads are at SRA accession SRR29656293. The
-corpora are archived with the dataset deposit rather than in this repository, because they
+corpora are archived with the dataset deposit and not here, because they
 are larger than the code by two orders of magnitude.

@@ -17,10 +17,12 @@ classifiers = [
   "Programming Language :: Python :: 3",
 ]
 dependencies = ["numpy>=1.21"]
+# torch is needed only to fit or sample the model, not to tokenise or estimate
 
 [project.optional-dependencies]
-pfam = []          # segment-pfam additionally needs HMMER on PATH and the PF00560 HMM
+model = ["torch>=2.0"]
 dev = ["pytest>=7"]
+figures = ["matplotlib>=3.5"]
 
 [project.scripts]
 vlrtools = "vlrtools.__main__:main"
