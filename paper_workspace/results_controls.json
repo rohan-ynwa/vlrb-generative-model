@@ -1,0 +1,34 @@
+{
+ "commit_note": "regenerate with: python paper_workspace/controls.py",
+ "barcode_misassignment": {
+  "varying_positions": [
+   2,
+   3
+  ],
+  "min_hamming_distance": 1,
+  "substitutions_at_varying_positions_giving_another_valid_barcode": 0.5,
+  "by_error_rate": {
+   "per_base_0.001": {
+    "p_error_in_critical_bases": 0.001998999999999973,
+    "p_misassigned": 0.0009994999999999865
+   },
+   "per_base_0.003": {
+    "p_error_in_critical_bases": 0.005990999999999969,
+    "p_misassigned": 0.0029954999999999843
+   },
+   "per_base_0.01": {
+    "p_error_in_critical_bases": 0.01990000000000003,
+    "p_misassigned": 0.009950000000000014
+   }
+  },
+  "note": "misassignment mixes animals, so it makes them look MORE alike; it inflates apparent cross-animal agreement rather than creating the within-animal effect"
+ },
+ "cassette_shuffled_null": {
+  "real_observed_within_cassette_pairs": 27,
+  "null_mean": 12.865,
+  "null_sd": 2.9153509834638984,
+  "replicates": 200,
+  "sd_above_null": 4.848472818598803,
+  "verdict": "detects linkage"
+ }
+}

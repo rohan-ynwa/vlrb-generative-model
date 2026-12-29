@@ -1,0 +1,16 @@
+{
+ "all_done": 12,
+ "expected": 12,
+ "complete": true,
+ "total_seconds": 512,
+ "provenance": {
+  "tokens_path": "tok.pos0.52.tsv",
+  "tokens_sha256": "7c339d3ea1b20ffc51b0c77cf90361dcfede8d22ae90121d36c48795a508f851",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device_name": null,
+  "git_commit": null,
+  "ami_id": null,
+  "instance_type": null
+ }
+}

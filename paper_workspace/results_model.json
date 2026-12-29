@@ -1,0 +1,127 @@
+{
+ "baselines": {
+  "per_fold": {
+   "ATAAAT": {
+    "model_bits": 24.618570854923703,
+    "markov1_bits": 24.94256005070238,
+    "markov1_bits_alpha_1": 26.25890974709589,
+    "alpha_markov1": 0.03,
+    "markov2_bits": 26.330602871692747,
+    "independent_bits": 28.627879181303186,
+    "seeds": 3,
+    "test_molecules": 48683
+   },
+   "ATACAT": {
+    "model_bits": 24.874242999013507,
+    "markov1_bits": 24.976156662438136,
+    "markov1_bits_alpha_1": 26.256705358647476,
+    "alpha_markov1": 0.03,
+    "markov2_bits": 26.332966637194644,
+    "independent_bits": 28.78079778775956,
+    "seeds": 3,
+    "test_molecules": 19497
+   },
+   "ATAGAT": {
+    "model_bits": 21.606743491371287,
+    "markov1_bits": 22.353242578379238,
+    "markov1_bits_alpha_1": 23.17483206545481,
+    "alpha_markov1": 0.1,
+    "markov2_bits": 23.220125104927497,
+    "independent_bits": 25.568688993360137,
+    "seeds": 3,
+    "test_molecules": 14001
+   },
+   "ATATAT": {
+    "model_bits": 22.84594001798805,
+    "markov1_bits": 23.511319273658216,
+    "markov1_bits_alpha_1": 24.586793330865223,
+    "alpha_markov1": 0.03,
+    "markov2_bits": 24.713105938196552,
+    "independent_bits": 27.831530638250268,
+    "seeds": 3,
+    "test_molecules": 22202
+   },
+   "ATTAAT": {
+    "model_bits": 23.14926706803109,
+    "markov1_bits": 23.736318680131475,
+    "markov1_bits_alpha_1": 24.67766449030474,
+    "alpha_markov1": 0.03,
+    "markov2_bits": 25.036122190295007,
+    "independent_bits": 27.10870175163932,
+    "seeds": 3,
+    "test_molecules": 22035
+   },
+   "ATTTAT": {
+    "model_bits": 25.885898659893748,
+    "markov1_bits": 26.114069428904134,
+    "markov1_bits_alpha_1": 27.349840805094512,
+    "alpha_markov1": 0.03,
+    "markov2_bits": 27.645749702201407,
+    "independent_bits": 30.518527233244697,
+    "seeds": 3,
+    "test_molecules": 14572
+   }
+  },
+  "mean_model_bits": 23.830110515203565,
+  "mean_markov1_bits": 24.272277779035598,
+  "mean_markov2_bits": 25.546445407417977,
+  "markov2_worse_than_markov1_folds": 6,
+  "mean_independent_bits": 28.07268759759286,
+  "gain_over_markov1": {
+   "mean": 0.4421672638320325,
+   "sd": 0.26037127123630494,
+   "folds_positive": 6
+  },
+  "gain_over_independent": {
+   "mean": 4.242577082389297,
+   "sd": 0.453973188486947,
+   "folds_positive": 6
+  }
+ },
+ "generation": {
+  "per_fold": {
+   "ATAAAT": {
+    "real": 0.6670356818779851,
+    "generated": 0.5383051101527668,
+    "shuffled_arm": 0.045763358971373,
+    "molecules": 66442
+   },
+   "ATACAT": {
+    "real": 0.556957354787596,
+    "generated": 0.5440637307789243,
+    "shuffled_arm": 0.0011291616337935238,
+    "molecules": 31090
+   },
+   "ATAGAT": {
+    "real": 0.3093700182500755,
+    "generated": 0.2683164152447583,
+    "shuffled_arm": 0.021594321756095283,
+    "molecules": 24060
+   },
+   "ATATAT": {
+    "real": 0.7118888493777366,
+    "generated": 0.5956983221458695,
+    "shuffled_arm": 0.02201712584919673,
+    "molecules": 35993
+   },
+   "ATTAAT": {
+    "real": 0.5318754801937449,
+    "generated": 0.29441440565506405,
+    "shuffled_arm": 0.011687561254797715,
+    "molecules": 35375
+   },
+   "ATTTAT": {
+    "real": 0.7188808420550983,
+    "generated": 0.5927793182002816,
+    "shuffled_arm": 0.031104684740292803,
+    "molecules": 22087
+   }
+  },
+  "mean_real": 0.5826680377570393,
+  "mean_generated": 0.47226288369627745,
+  "mean_shuffled_arm": 0.02221603570092484,
+  "recovery": 0.8105179160233968,
+  "folds_generated_positive": 6,
+  "source": "../results/gen_tsv"
+ }
+}

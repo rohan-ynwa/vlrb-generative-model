@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlrtools"
+version = "0.1.0"
+description = "A reproducible pipeline from PacBio long reads to module tokens for lamprey VLRB repertoires"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Rohan Adla"}]
+keywords = ["immunology", "repertoire", "VLR", "lamprey", "bioinformatics", "PacBio"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+pfam = []          # segment-pfam additionally needs HMMER on PATH and the PF00560 HMM
+dev = ["pytest>=7"]
+
+[project.scripts]
+vlrtools = "vlrtools.__main__:main"
+
+[tool.setuptools]
+packages = ["vlrtools"]

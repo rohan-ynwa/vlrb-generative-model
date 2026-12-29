@@ -1,0 +1,702 @@
+{
+ "fold": "ATAAAT",
+ "seed": 0,
+ "device": "cuda",
+ "device_name": "NVIDIA A10G",
+ "config": {
+  "width": 256,
+  "layers": 4,
+  "heads": 4,
+  "dropout": 0.1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "epochs": 3,
+  "steps": 3000,
+  "batch_size": 2048
+ },
+ "train_molecules": 93431,
+ "test_molecules": 20038,
+ "eval_public_removed": 6421,
+ "keep_public": false,
+ "real": {
+  "h_sym_bits": 24.38212151803672,
+  "h_raw_bits": 23.72880227465741,
+  "molecules": 20038,
+  "per_slot_bits": {
+   "LRR1": 1.993057906457561,
+   "LRRv": 13.690018244091977,
+   "CP": 3.096060421495234,
+   "LRR-CT": 4.081822779355928,
+   "LRR-NT": 0.8678429342523836
+  },
+  "fit_seconds": 448.9350640773773,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 20.26312063451399,
+    "steps": 57,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 17.989622216475638,
+    "steps": 114,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 17.51093123251932,
+    "steps": 171,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 3,
+    "train_nats_per_molecule": 17.456567145230476,
+    "steps": 228,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 4,
+    "train_nats_per_molecule": 17.18401803468403,
+    "steps": 285,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 5,
+    "train_nats_per_molecule": 17.515388538962917,
+    "steps": 342,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 6,
+    "train_nats_per_molecule": 16.899907312895124,
+    "steps": 399,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 7,
+    "train_nats_per_molecule": 16.705929388079728,
+    "steps": 456,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 8,
+    "train_nats_per_molecule": 16.570809263932077,
+    "steps": 513,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 9,
+    "train_nats_per_molecule": 16.813252014026308,
+    "steps": 570,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 10,
+    "train_nats_per_molecule": 16.710305381239507,
+    "steps": 627,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 11,
+    "train_nats_per_molecule": 16.377127998753597,
+    "steps": 684,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 12,
+    "train_nats_per_molecule": 16.142101589002106,
+    "steps": 741,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 13,
+    "train_nats_per_molecule": 16.36543988344962,
+    "steps": 798,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 14,
+    "train_nats_per_molecule": 16.359399611489813,
+    "steps": 855,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 15,
+    "train_nats_per_molecule": 16.341304779052734,
+    "steps": 912,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 16,
+    "train_nats_per_molecule": 15.907332754971689,
+    "steps": 969,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 17,
+    "train_nats_per_molecule": 16.12899142817447,
+    "steps": 1026,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 18,
+    "train_nats_per_molecule": 15.859131110341925,
+    "steps": 1083,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 19,
+    "train_nats_per_molecule": 15.696826717309785,
+    "steps": 1140,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 20,
+    "train_nats_per_molecule": 15.732005537601939,
+    "steps": 1197,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 21,
+    "train_nats_per_molecule": 15.458832506547894,
+    "steps": 1254,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 22,
+    "train_nats_per_molecule": 15.359257145931846,
+    "steps": 1311,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 23,
+    "train_nats_per_molecule": 15.499771502980014,
+    "steps": 1368,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 24,
+    "train_nats_per_molecule": 15.181781986303497,
+    "steps": 1425,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 25,
+    "train_nats_per_molecule": 15.404092219837924,
+    "steps": 1482,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 26,
+    "train_nats_per_molecule": 15.485529916328296,
+    "steps": 1539,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 27,
+    "train_nats_per_molecule": 15.387222507543731,
+    "steps": 1596,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 28,
+    "train_nats_per_molecule": 15.647555635686507,
+    "steps": 1653,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 29,
+    "train_nats_per_molecule": 15.25883400231077,
+    "steps": 1710,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 30,
+    "train_nats_per_molecule": 15.071934482507539,
+    "steps": 1767,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 31,
+    "train_nats_per_molecule": 15.074213613543595,
+    "steps": 1824,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 32,
+    "train_nats_per_molecule": 15.143297379476982,
+    "steps": 1881,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 33,
+    "train_nats_per_molecule": 15.08371547230503,
+    "steps": 1938,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 34,
+    "train_nats_per_molecule": 14.944181007251405,
+    "steps": 1995,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 35,
+    "train_nats_per_molecule": 14.871402322200307,
+    "steps": 2052,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 36,
+    "train_nats_per_molecule": 14.807448412242689,
+    "steps": 2109,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 37,
+    "train_nats_per_molecule": 14.813000143620005,
+    "steps": 2166,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 38,
+    "train_nats_per_molecule": 14.749651892143383,
+    "steps": 2223,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 39,
+    "train_nats_per_molecule": 14.742516040802002,
+    "steps": 2280,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 40,
+    "train_nats_per_molecule": 14.871292239741274,
+    "steps": 2337,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 41,
+    "train_nats_per_molecule": 14.872150789227401,
+    "steps": 2394,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 42,
+    "train_nats_per_molecule": 14.665760492023669,
+    "steps": 2451,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 43,
+    "train_nats_per_molecule": 14.453997461419357,
+    "steps": 2508,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 44,
+    "train_nats_per_molecule": 14.552799316874722,
+    "steps": 2565,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 45,
+    "train_nats_per_molecule": 14.466367244720459,
+    "steps": 2622,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 46,
+    "train_nats_per_molecule": 14.512966105812474,
+    "steps": 2679,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 47,
+    "train_nats_per_molecule": 14.57901404196756,
+    "steps": 2736,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 48,
+    "train_nats_per_molecule": 14.23024937144497,
+    "steps": 2793,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 49,
+    "train_nats_per_molecule": 14.559949180536103,
+    "steps": 2850,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 50,
+    "train_nats_per_molecule": 14.509727427833958,
+    "steps": 2907,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 51,
+    "train_nats_per_molecule": 14.30580008657355,
+    "steps": 2964,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 52,
+    "train_nats_per_molecule": 14.37230920791626,
+    "steps": 3021,
+    "steps_per_epoch": 57
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "shuffled": {
+  "h_sym_bits": 24.405235631464354,
+  "h_raw_bits": 23.76309094989034,
+  "molecules": 20038,
+  "per_slot_bits": {
+   "LRR1": 1.9936033892859029,
+   "LRRv": 13.661858244256747,
+   "CP": 3.1576610651684094,
+   "LRR-CT": 4.085712278496089,
+   "LRR-NT": 0.8642561506695293
+  },
+  "fit_seconds": 418.57509422302246,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 20.284525369343005,
+    "steps": 57,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 18.013716379801433,
+    "steps": 114,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 17.557531038920086,
+    "steps": 171,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 3,
+    "train_nats_per_molecule": 17.346247907270467,
+    "steps": 228,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 4,
+    "train_nats_per_molecule": 17.14156030353747,
+    "steps": 285,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 5,
+    "train_nats_per_molecule": 17.5658272860343,
+    "steps": 342,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 6,
+    "train_nats_per_molecule": 16.892464269671525,
+    "steps": 399,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 7,
+    "train_nats_per_molecule": 16.734540454128332,
+    "steps": 456,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 8,
+    "train_nats_per_molecule": 16.6409486134847,
+    "steps": 513,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 9,
+    "train_nats_per_molecule": 16.860423405965168,
+    "steps": 570,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 10,
+    "train_nats_per_molecule": 16.69089635213216,
+    "steps": 627,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 11,
+    "train_nats_per_molecule": 16.438070799175062,
+    "steps": 684,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 12,
+    "train_nats_per_molecule": 16.186828663474635,
+    "steps": 741,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 13,
+    "train_nats_per_molecule": 16.427396473131683,
+    "steps": 798,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 14,
+    "train_nats_per_molecule": 16.387989010727196,
+    "steps": 855,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 15,
+    "train_nats_per_molecule": 16.40321453830652,
+    "steps": 912,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 16,
+    "train_nats_per_molecule": 15.944105014466404,
+    "steps": 969,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 17,
+    "train_nats_per_molecule": 16.086132785730193,
+    "steps": 1026,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 18,
+    "train_nats_per_molecule": 15.896563262270208,
+    "steps": 1083,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 19,
+    "train_nats_per_molecule": 15.811961508633798,
+    "steps": 1140,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 20,
+    "train_nats_per_molecule": 15.719436043187192,
+    "steps": 1197,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 21,
+    "train_nats_per_molecule": 15.46095389650579,
+    "steps": 1254,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 22,
+    "train_nats_per_molecule": 15.41893482208252,
+    "steps": 1311,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 23,
+    "train_nats_per_molecule": 15.616173710739403,
+    "steps": 1368,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 24,
+    "train_nats_per_molecule": 15.31713114286724,
+    "steps": 1425,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 25,
+    "train_nats_per_molecule": 15.436026221827456,
+    "steps": 1482,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 26,
+    "train_nats_per_molecule": 15.58801819985373,
+    "steps": 1539,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 27,
+    "train_nats_per_molecule": 15.407636240908975,
+    "steps": 1596,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 28,
+    "train_nats_per_molecule": 15.932333343907407,
+    "steps": 1653,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 29,
+    "train_nats_per_molecule": 15.387319380776924,
+    "steps": 1710,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 30,
+    "train_nats_per_molecule": 15.18109487232409,
+    "steps": 1767,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 31,
+    "train_nats_per_molecule": 15.115882304676791,
+    "steps": 1824,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 32,
+    "train_nats_per_molecule": 15.197251537389922,
+    "steps": 1881,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 33,
+    "train_nats_per_molecule": 15.168054614150734,
+    "steps": 1938,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 34,
+    "train_nats_per_molecule": 15.059400466450473,
+    "steps": 1995,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 35,
+    "train_nats_per_molecule": 14.97795458007277,
+    "steps": 2052,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 36,
+    "train_nats_per_molecule": 14.930460921505041,
+    "steps": 2109,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 37,
+    "train_nats_per_molecule": 14.94126272201538,
+    "steps": 2166,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 38,
+    "train_nats_per_molecule": 14.834366062231231,
+    "steps": 2223,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 39,
+    "train_nats_per_molecule": 14.815667880208869,
+    "steps": 2280,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 40,
+    "train_nats_per_molecule": 14.901676228171901,
+    "steps": 2337,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 41,
+    "train_nats_per_molecule": 14.915801157031144,
+    "steps": 2394,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 42,
+    "train_nats_per_molecule": 14.837365158817224,
+    "steps": 2451,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 43,
+    "train_nats_per_molecule": 14.589863634946054,
+    "steps": 2508,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 44,
+    "train_nats_per_molecule": 14.701854622154904,
+    "steps": 2565,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 45,
+    "train_nats_per_molecule": 14.582236992685418,
+    "steps": 2622,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 46,
+    "train_nats_per_molecule": 14.638045252415171,
+    "steps": 2679,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 47,
+    "train_nats_per_molecule": 14.69275885297541,
+    "steps": 2736,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 48,
+    "train_nats_per_molecule": 14.3221558855291,
+    "steps": 2793,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 49,
+    "train_nats_per_molecule": 14.759671654617577,
+    "steps": 2850,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 50,
+    "train_nats_per_molecule": 14.67869880743194,
+    "steps": 2907,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 51,
+    "train_nats_per_molecule": 14.40266213500709,
+    "steps": 2964,
+    "steps_per_epoch": 57
+   },
+   {
+    "epoch": 52,
+    "train_nats_per_molecule": 14.480970600195098,
+    "steps": 3021,
+    "steps_per_epoch": 57
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "delta_dep_sym": 0.02311411342763492,
+ "delta_dep_raw": 0.03428867523292922,
+ "total_seconds": 867.5369713306427,
+ "provenance": {
+  "tokens_path": "tok.synth.base.tsv",
+  "tokens_sha256": "afd119addb7887a6ce6af649aad369a1b8996a1c62810143bc320c4022e7732a",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device_name": null,
+  "git_commit": "3cb73f4c5e591c32e75ace0ed688f03e981af854",
+  "ami_id": "ami-040726270aef8905a",
+  "instance_type": "g5.xlarge"
+ }
+}

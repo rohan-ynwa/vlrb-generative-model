@@ -1,0 +1,90 @@
+{
+ "per_fold": {
+  "ATAAAT": {
+   "alpha_markov1": 0.03,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 24.94256005070238,
+   "markov1_alpha_1": 26.25890974709589,
+   "independent_tuned": 28.627879181303186,
+   "model_bits": 24.618570854923703,
+   "markov2_tuned": 26.330602871692747
+  },
+  "ATACAT": {
+   "alpha_markov1": 0.03,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 24.976156662438136,
+   "markov1_alpha_1": 26.256705358647476,
+   "independent_tuned": 28.78079778775956,
+   "model_bits": 24.874242999013507,
+   "markov2_tuned": 26.332966637194644
+  },
+  "ATAGAT": {
+   "alpha_markov1": 0.1,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 22.353242578379238,
+   "markov1_alpha_1": 23.17483206545481,
+   "independent_tuned": 25.568688993360137,
+   "model_bits": 21.606743491371287,
+   "markov2_tuned": 23.220125104927497
+  },
+  "ATATAT": {
+   "alpha_markov1": 0.03,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 23.511319273658216,
+   "markov1_alpha_1": 24.586793330865223,
+   "independent_tuned": 27.831530638250268,
+   "model_bits": 22.84594001798805,
+   "markov2_tuned": 24.713105938196552
+  },
+  "ATTAAT": {
+   "alpha_markov1": 0.03,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 23.736318680131475,
+   "markov1_alpha_1": 24.67766449030474,
+   "independent_tuned": 27.10870175163932,
+   "model_bits": 23.14926706803109,
+   "markov2_tuned": 25.036122190295007
+  },
+  "ATTTAT": {
+   "alpha_markov1": 0.03,
+   "alpha_independent": 1.0,
+   "markov1_tuned": 26.114069428904134,
+   "markov1_alpha_1": 27.349840805094512,
+   "independent_tuned": 30.518527233244697,
+   "model_bits": 25.885898659893748,
+   "markov2_tuned": 27.645749702201407
+  }
+ },
+ "grid": [
+  1.0,
+  0.3,
+  0.1,
+  0.03,
+  0.01,
+  0.003,
+  0.001,
+  0.0003
+ ],
+ "procedure": "alpha chosen by leave-one-animal-out over the five training animals of each outer fold, each arm at its own argmin; the held-out animal never influences the choice. The model is then refitted on all five at that alpha.",
+ "margin_over_tuned_markov1": {
+  "mean": 0.4421672638320325,
+  "sd": 0.26037127123630494,
+  "folds_positive": 6,
+  "se": 0.10629612636812429,
+  "t": 4.159768365412684,
+  "df": 5
+ },
+ "margin_over_tuned_independent": {
+  "mean": 4.242577082389297,
+  "sd": 0.453973188486947,
+  "folds_positive": 6,
+  "se": 0.1853337781162252,
+  "t": 22.89154802493004,
+  "df": 5
+ },
+ "margin_over_markov1_at_alpha_1": 1.554,
+ "smoothing_share_of_original_margin": 0.7154650811891683,
+ "independent_arm_grid_note": "the independent arm selected the grid maximum 1.0; extending to 3, 10 and 30 on one fold gives 25.5648, 25.6125 and 25.8612 against 25.5687 at 1.0, so its optimum near 3.0 is 0.004 bits better and the arm is insensitive to alpha",
+ "mean_markov2_tuned": 25.546445407417977,
+ "markov2_worse_than_markov1_tuned_folds": 6
+}

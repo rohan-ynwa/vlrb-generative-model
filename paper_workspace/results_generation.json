@@ -1,0 +1,46 @@
+{
+ "per_fold": {
+  "ATAAAT": {
+   "real": 0.6670356818779851,
+   "generated": 0.5383051101527668,
+   "shuffled_arm": 0.045763358971373,
+   "molecules": 66442
+  },
+  "ATACAT": {
+   "real": 0.556957354787596,
+   "generated": 0.5440637307789243,
+   "shuffled_arm": 0.0011291616337935238,
+   "molecules": 31090
+  },
+  "ATAGAT": {
+   "real": 0.3093700182500755,
+   "generated": 0.2683164152447583,
+   "shuffled_arm": 0.021594321756095283,
+   "molecules": 24060
+  },
+  "ATATAT": {
+   "real": 0.7118888493777366,
+   "generated": 0.5956983221458695,
+   "shuffled_arm": 0.02201712584919673,
+   "molecules": 35993
+  },
+  "ATTAAT": {
+   "real": 0.5318754801937449,
+   "generated": 0.29441440565506405,
+   "shuffled_arm": 0.011687561254797715,
+   "molecules": 35375
+  },
+  "ATTTAT": {
+   "real": 0.7188808420550983,
+   "generated": 0.5927793182002816,
+   "shuffled_arm": 0.031104684740292803,
+   "molecules": 22087
+  }
+ },
+ "mean_real": 0.5826680377570393,
+ "mean_generated": 0.47226288369627745,
+ "mean_shuffled_arm": 0.02221603570092484,
+ "recovery": 0.8105179160233968,
+ "folds_generated_positive": 6,
+ "source": "../results/gen_tsv"
+}

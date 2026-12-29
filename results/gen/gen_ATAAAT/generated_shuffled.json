@@ -1,0 +1,10 @@
+{
+ "checkpoint": "../out/gen_ATAAAT/model_ATAAAT_seed0_shuffled.pt",
+ "fold": "ATAAAT",
+ "arm": "shuffled",
+ "seed_of_fit": 0,
+ "sampling_seed": 0,
+ "molecules_generated": 66442,
+ "temperature": 1.0,
+ "layouts_used": 13
+}

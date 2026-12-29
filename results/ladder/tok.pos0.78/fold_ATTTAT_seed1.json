@@ -1,0 +1,126 @@
+{
+ "fold": "ATTTAT",
+ "seed": 1,
+ "device": "cuda",
+ "device_name": "NVIDIA A10G",
+ "config": {
+  "width": 256,
+  "layers": 4,
+  "heads": 4,
+  "dropout": 0.1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "epochs": 3,
+  "steps": 300,
+  "batch_size": 2048
+ },
+ "train_molecules": 107043,
+ "test_molecules": 8086,
+ "eval_public_removed": 4761,
+ "keep_public": false,
+ "real": {
+  "h_sym_bits": 26.553914578493913,
+  "h_raw_bits": 25.871856554277844,
+  "molecules": 8086,
+  "per_slot_bits": {
+   "LRR1": 2.021544997304985,
+   "LRRv": 15.815119907141998,
+   "CP": 2.3277069702830726,
+   "LRR-CT": 4.54974985903648,
+   "LRR-NT": 1.1577346411083682
+  },
+  "fit_seconds": 86.31733012199402,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 18.30125133196513,
+    "steps": 60,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 15.970958518981934,
+    "steps": 120,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 15.573222430547078,
+    "steps": 180,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 3,
+    "train_nats_per_molecule": 15.509965801239014,
+    "steps": 240,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 4,
+    "train_nats_per_molecule": 15.409206088383993,
+    "steps": 300,
+    "steps_per_epoch": 60
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "shuffled": {
+  "h_sym_bits": 26.7432592011679,
+  "h_raw_bits": 26.084681711427418,
+  "molecules": 8086,
+  "per_slot_bits": {
+   "LRR1": 1.902382460863667,
+   "LRRv": 15.841453276217822,
+   "CP": 2.6594524743440253,
+   "LRR-CT": 4.507426603267359,
+   "LRR-NT": 1.173967118327576
+  },
+  "fit_seconds": 67.10985660552979,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 18.545116964975993,
+    "steps": 60,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 16.168499755859376,
+    "steps": 120,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 15.800577370325724,
+    "steps": 180,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 3,
+    "train_nats_per_molecule": 15.877107508977254,
+    "steps": 240,
+    "steps_per_epoch": 60
+   },
+   {
+    "epoch": 4,
+    "train_nats_per_molecule": 15.62858969370524,
+    "steps": 300,
+    "steps_per_epoch": 60
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "delta_dep_sym": 0.18934462267398544,
+ "delta_dep_raw": 0.21282515714957384,
+ "total_seconds": 153.44846272468567,
+ "provenance": {
+  "tokens_path": "tok.pos0.78.tsv",
+  "tokens_sha256": "ef864efb21b03d9ff32907ccb900720a6889f1db33883f734c2e7bc48ac7e51c",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device_name": null,
+  "git_commit": null,
+  "ami_id": null,
+  "instance_type": null
+ }
+}

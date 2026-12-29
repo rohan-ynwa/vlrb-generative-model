@@ -1,0 +1,239 @@
+{
+ "nadeau_bengio_factor": 1.48,
+ "note": "se_nb is the cross-fold SE times 1.48; this correction is an analysis choice and is not part of the registered design",
+ "fitted_endpoint_n6": {
+  "per_fold": {
+   "ATAAAT": {
+    "mean": 2.1726423209645986,
+    "sd_seed": 0.1904097820462983,
+    "n_seeds": 3
+   },
+   "ATACAT": {
+    "mean": 2.4353118914817435,
+    "sd_seed": 0.602570180757763,
+    "n_seeds": 3
+   },
+   "ATAGAT": {
+    "mean": 1.9753819094656002,
+    "sd_seed": 0.1471932971030604,
+    "n_seeds": 3
+   },
+   "ATATAT": {
+    "mean": 2.62561412135018,
+    "sd_seed": 0.22219407174377356,
+    "n_seeds": 3
+   },
+   "ATTAAT": {
+    "mean": 2.041533505592536,
+    "sd_seed": 0.2831849298865082,
+    "n_seeds": 3
+   },
+   "ATTTAT": {
+    "mean": 3.075674730985311,
+    "sd_seed": 0.3944310987660488,
+    "n_seeds": 3
+   }
+  },
+  "n_folds": 6,
+  "mean": 2.387693079973328,
+  "sd": 0.4167172918129671,
+  "se": 0.17012412198937457,
+  "folds_positive": 6,
+  "source": "results/n6/",
+  "budget_steps": 3000,
+  "vocabulary": "per-fold, clustered on that fold's five training animals only",
+  "t": 14.035006041779637
+ },
+ "artefact_floor": {
+  "dedup_300steps": {
+   "n_folds": 6,
+   "mean": -0.005577984424106101,
+   "per_fold": {
+    "ATAAAT": 0.0941322429562419,
+    "ATACAT": -0.02994214882014745,
+    "ATAGAT": 0.030365769614154676,
+    "ATATAT": -0.04218764209033665,
+    "ATTAAT": -0.042787936426591955,
+    "ATTTAT": -0.04304819177795712
+   },
+   "n_cells": 18,
+   "sd": 0.05649169745533852,
+   "se": 0.023062638911543712,
+   "se_nb": 0.03413270558908469,
+   "t": -0.16342051788270445,
+   "folds_positive": 2
+  },
+  "dedup_3000steps_real3k": {
+   "n_folds": 6,
+   "mean": 0.06563163372238831,
+   "per_fold": {
+    "ATAAAT": 0.09097398520925874,
+    "ATACAT": 0.08747028817148343,
+    "ATAGAT": 0.016647957285983967,
+    "ATATAT": 0.12312355511602036,
+    "ATTAAT": -0.007367022700369337,
+    "ATTTAT": 0.08294103925195273
+   },
+   "n_cells": 18,
+   "sd": 0.049904513922297083,
+   "se": 0.020373432495207837,
+   "se_nb": 0.0301526800929076,
+   "t": 2.1766434532572756,
+   "folds_positive": 5
+  },
+  "dedup_3000steps_ladder3k": {
+   "n_folds": 6,
+   "mean": 0.057972923388825315,
+   "per_fold": {
+    "ATAAAT": 0.060722847218578124,
+    "ATACAT": 0.11430700657872528,
+    "ATAGAT": 0.050095265879033235,
+    "ATATAT": 0.13542194736105273,
+    "ATTAAT": -0.01899636270433014,
+    "ATTTAT": 0.006286835999892659
+   },
+   "n_cells": 12,
+   "sd": 0.05972808793737608,
+   "se": 0.024383889793109063,
+   "se_nb": 0.03608815689380141,
+   "t": 1.6064251648934413,
+   "folds_positive": 5
+  },
+  "dedup_6000steps": {
+   "n_folds": 1,
+   "mean": 0.03207981913670821,
+   "per_fold": {
+    "ATAGAT": 0.03207981913670821
+   },
+   "n_cells": 5
+  },
+  "clone_replicated_3000steps": {
+   "n_folds": 1,
+   "mean": -2.3133862677358557,
+   "per_fold": {
+    "ATAGAT": -2.3133862677358557
+   },
+   "n_cells": 3
+  },
+  "note": "true dependence is zero by construction in every row; the two dedup_3000steps rows are different synthetic corpora at one budget"
+ },
+ "budget_sensitivity": {
+  "steps_300": {
+   "n_folds": 1,
+   "mean": 0.7466407369037308,
+   "per_fold": {
+    "ATAGAT": 0.7466407369037308
+   },
+   "n_cells": 3
+  },
+  "steps_3000": {
+   "n_folds": 1,
+   "mean": 2.1665372172652724,
+   "per_fold": {
+    "ATAGAT": 2.1665372172652724
+   },
+   "n_cells": 3
+  },
+  "steps_6000": {
+   "n_folds": 1,
+   "mean": 1.706212390704006,
+   "per_fold": {
+    "ATAGAT": 1.706212390704006
+   },
+   "n_cells": 5
+  },
+  "note": "same fold, same corpus, same estimator; only the training budget differs"
+ },
+ "length_neutralised": {
+  "unstratified": {
+   "n_folds": 1,
+   "mean": 2.1665372172652724,
+   "per_fold": {
+    "ATAGAT": 2.1665372172652724
+   },
+   "n_cells": 3
+  },
+  "length_stratified": {
+   "n_folds": 1,
+   "mean": 2.094671283695309,
+   "per_fold": {
+    "ATAGAT": 2.094671283695309
+   },
+   "n_cells": 3
+  },
+  "per_slot_unstratified": {
+   "LRR1": 0.15602544268219187,
+   "LRRv": 1.2452005433637545,
+   "CP": 0.7327995713058169,
+   "LRR-CT": 0.6785721099270746,
+   "LRR-NT": 0.000761819862560594
+  },
+  "per_slot_stratified": {
+   "LRR1": 0.15790216406381488,
+   "LRRv": 1.133715668803049,
+   "CP": 0.7287203861087065,
+   "LRR-CT": 0.6703617827787797,
+   "LRR-NT": -0.000869481704128742
+  },
+  "note": "LRR-CT permuted only within its own amino-acid length class"
+ },
+ "attribution_3000steps": {
+  "CP": {
+   "delta_sym": 1.0536898434443625,
+   "per_slot": {
+    "LRR1": 0.010986493967697278,
+    "LRRv": 0.030974640588138886,
+    "CP": 0.7518129418962279,
+    "LRR-CT": 0.37451263318523537,
+    "LRR-NT": -0.003536730096772874
+   }
+  },
+  "LRR-CT": {
+   "delta_sym": 0.7341809488576582,
+   "per_slot": {
+    "LRR1": 0.014229301127443325,
+    "LRRv": 0.06570062846805413,
+    "CP": -0.00043742657371496446,
+    "LRR-CT": 0.6724551732564573,
+    "LRR-NT": -0.006190675367926168
+   }
+  },
+  "LRRv": {
+   "delta_sym": 1.1766841077459442,
+   "per_slot": {
+    "LRR1": 0.011256497620112235,
+    "LRRv": 1.0700387740340365,
+    "CP": 0.7263722498214832,
+    "LRR-CT": -0.04416832659465442,
+    "LRR-NT": -0.009417920097606261
+   }
+  }
+ },
+ "context_ablation": {
+  "unrestricted": {
+   "delta_sym": 1.9753819094656002,
+   "sd_seed": 0.1471932971030604,
+   "h_raw": 21.606743491371287
+  },
+  "window_1": {
+   "delta_sym": 1.9434549175948383,
+   "sd_seed": 0.06606841357000291,
+   "h_raw": 21.526832618060094
+  },
+  "window_2": {
+   "delta_sym": 1.9050835867307032,
+   "sd_seed": 0.11404677697123984,
+   "h_raw": 21.559630912045574
+  },
+  "window_3": {
+   "delta_sym": 1.9021706604083388,
+   "sd_seed": 0.04945217130238145,
+   "h_raw": 21.601854414578725
+  },
+  "window_4": {
+   "delta_sym": 2.0256512975924075,
+   "sd_seed": 0.18805909889605113,
+   "h_raw": 21.58240549802216
+  }
+ }
+}

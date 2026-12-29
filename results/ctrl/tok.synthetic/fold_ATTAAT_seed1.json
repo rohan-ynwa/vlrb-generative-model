@@ -1,0 +1,81 @@
+{
+ "fold": "ATTAAT",
+ "seed": 1,
+ "device": "cuda",
+ "device_name": "NVIDIA A10G",
+ "config": {
+  "width": 256,
+  "layers": 4,
+  "heads": 4,
+  "dropout": 0.1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "epochs": 3,
+  "batch_size": 2048
+ },
+ "train_molecules": 830454,
+ "test_molecules": 87276,
+ "eval_public_removed": 56524,
+ "keep_public": false,
+ "real": {
+  "h_sym_bits": 27.073188202027826,
+  "h_raw_bits": 26.44816943851188,
+  "molecules": 87276,
+  "fit_seconds": 201.80907154083252,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 13.891393360459661,
+    "steps": 415
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 12.461416255996888,
+    "steps": 830
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 11.68821780423084,
+    "steps": 1245
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "shuffled": {
+  "h_sym_bits": 26.09213357569899,
+  "h_raw_bits": 25.49062393690418,
+  "molecules": 87276,
+  "fit_seconds": 200.9663803577423,
+  "history": [
+   {
+    "epoch": 0,
+    "train_nats_per_molecule": 14.863558217703577,
+    "steps": 415
+   },
+   {
+    "epoch": 1,
+    "train_nats_per_molecule": 14.515667832615863,
+    "steps": 830
+   },
+   {
+    "epoch": 2,
+    "train_nats_per_molecule": 14.357331002476704,
+    "steps": 1245
+   }
+  ],
+  "batch_size_used": 2048
+ },
+ "delta_dep_sym": -0.9810546263288344,
+ "delta_dep_raw": -0.9575455016077008,
+ "total_seconds": 402.95114493370056,
+ "provenance": {
+  "tokens_path": "tok.synthetic.tsv",
+  "tokens_sha256": "c3ad9c5a93fcadf5ff972d5b91f8d9e95ad590f3b1b98da53b06d4cdb2891df2",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device_name": null,
+  "git_commit": null,
+  "ami_id": null,
+  "instance_type": null
+ }
+}

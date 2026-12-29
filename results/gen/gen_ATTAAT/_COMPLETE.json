@@ -1,0 +1,16 @@
+{
+ "all_done": 3,
+ "expected": 3,
+ "complete": true,
+ "total_seconds": 934,
+ "provenance": {
+  "tokens_path": "corpus.ATTAAT.tsv",
+  "tokens_sha256": "b6b197a654d36eba8cda797bd02e6ed339bd01e138b7bbe3e8b99736b8bdea58",
+  "torch": "2.5.1+cu124",
+  "cuda": "12.4",
+  "device_name": null,
+  "git_commit": "229379f7d1d799ff4b46e99a5cffd9f766b1c361",
+  "ami_id": "ami-040726270aef8905a",
+  "instance_type": "g5.xlarge"
+ }
+}

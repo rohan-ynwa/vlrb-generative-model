@@ -1,0 +1,10 @@
+{
+ "checkpoint": "../out/gen_ATACAT/model_ATACAT_seed0_real.pt",
+ "fold": "ATACAT",
+ "arm": "real",
+ "seed_of_fit": 0,
+ "sampling_seed": 0,
+ "molecules_generated": 31090,
+ "temperature": 1.0,
+ "layouts_used": 14
+}

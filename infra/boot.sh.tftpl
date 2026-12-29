@@ -1,0 +1,54 @@
+#!/bin/bash
+exec >>/var/log/lamprey.log 2>&1
+set -o pipefail
+BUCKET="${bucket}"; RUN="${run_id}"
+echo "run $RUN started $(date -u)"
+export PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin:$PATH
+
+UPLOADER=""
+finish() {
+  status=$?
+  [ -n "$UPLOADER" ] && kill "$UPLOADER" 2>/dev/null || true   # never race the final log copy
+  echo "exit status $status at $(date -u)"
+  [ -d /home/ubuntu/out ] && aws s3 sync /home/ubuntu/out "s3://$BUCKET/lamprey/runs/$RUN/out/" || true
+  aws s3 cp /var/log/lamprey.log "s3://$BUCKET/lamprey/runs/$RUN/log.txt" || true
+  if [ -f /home/ubuntu/UPLOAD_OK ]; then
+    echo "upload verified; shutting down"
+    shutdown -h now
+  else
+    echo "UPLOAD NOT VERIFIED - staying up so the volume survives until the killswitch fires"
+  fi
+}
+trap finish EXIT
+
+# The stay-up branch above is why a hung run costs money: a three-hour hang held a
+# g5.xlarge with nothing to show for it. This is the ceiling that cannot be talked out of
+# firing. It is scheduled independently of the job, so it survives a hang, a wedged
+# upload, and this script exiting.
+cat >/usr/local/bin/lamprey-killswitch <<KILL
+#!/bin/bash
+exec >>/var/log/lamprey.log 2>&1
+echo "KILLSWITCH: ${kill_hours}h wall clock reached at \$(date -u); uploading and shutting down"
+[ -d /home/ubuntu/out ] && aws s3 sync /home/ubuntu/out "s3://$BUCKET/lamprey/runs/$RUN/out/" || true
+aws s3 cp /var/log/lamprey.log "s3://$BUCKET/lamprey/runs/$RUN/log.txt" || true
+echo killswitch > /home/ubuntu/KILLED_BY_KILLSWITCH
+aws s3 cp /home/ubuntu/KILLED_BY_KILLSWITCH "s3://$BUCKET/lamprey/runs/$RUN/KILLED_BY_KILLSWITCH" || true
+shutdown -h now
+KILL
+chmod +x /usr/local/bin/lamprey-killswitch
+systemd-run --on-active=${kill_hours}h --unit=lamprey-killswitch /usr/local/bin/lamprey-killswitch \
+  || ( setsid nohup bash -c "sleep $(( ${kill_hours} * 3600 )); /usr/local/bin/lamprey-killswitch" >/dev/null 2>&1 & )
+echo "killswitch armed for ${kill_hours}h"
+( while sleep 300; do aws s3 cp /var/log/lamprey.log "s3://$BUCKET/lamprey/runs/$RUN/log.txt" >/dev/null 2>&1; done ) &
+UPLOADER=$!
+
+ok=0
+for _ in $(seq 1 30); do aws sts get-caller-identity >/dev/null 2>&1 && { ok=1; break; }; sleep 10; done
+[ "$ok" = 1 ] || { echo "FATAL: no credentials after 5 minutes"; exit 3; }   # hard fail, not silent
+
+apt-get update -q && apt-get install -y -q python3-venv python3-pip
+aws s3 cp "s3://$BUCKET/lamprey/${job_script}" /home/ubuntu/job.sh || exit 4
+chmod +x /home/ubuntu/job.sh
+chown -R ubuntu:ubuntu /home/ubuntu
+timeout --foreground --kill-after=5m ${max_hours}h \
+  runuser -l ubuntu -c "LAMPREY_GIT_COMMIT=${git_commit} bash /home/ubuntu/job.sh $BUCKET '$RUN' '${seeds}' ${steps} ${workers} '${corpora}'"

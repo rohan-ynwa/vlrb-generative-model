@@ -1,0 +1,184 @@
+{
+ "tokens": "work/tok.real.dd.nosub.tsv",
+ "molecules": 181589,
+ "null_seeds": 5,
+ "min_pairs_per_layout_cell": 200,
+ "adjacent": {
+  "label": "LRRv i -> i+1",
+  "per_animal": {
+   "ATAAAT": 0.672504757485222,
+   "ATACAT": 0.5940931850544057,
+   "ATAGAT": 0.622451759058426,
+   "ATATAT": 0.7040080059950078,
+   "ATTAAT": 0.5116323105416973,
+   "ATTTAT": 0.6416067521044636
+  },
+  "n_animals": 6,
+  "mean": 0.6243827950398704,
+  "sd": 0.06721074811934602,
+  "se": 0.02743867302052031,
+  "t": 22.755575481836125,
+  "animals_positive": 6
+ },
+ "decay": {
+  "d=1": {
+   "label": "separation 1",
+   "per_animal": {
+    "ATAAAT": 0.672504757485222,
+    "ATACAT": 0.5940931850544057,
+    "ATAGAT": 0.622451759058426,
+    "ATATAT": 0.7040080059950078,
+    "ATTAAT": 0.5116323105416973,
+    "ATTTAT": 0.6416067521044636
+   },
+   "n_animals": 6,
+   "mean": 0.6243827950398704,
+   "sd": 0.06721074811934602,
+   "se": 0.02743867302052031,
+   "t": 22.755575481836125,
+   "animals_positive": 6
+  },
+  "d=2": {
+   "label": "separation 2",
+   "per_animal": {
+    "ATAAAT": 0.1931698409177958,
+    "ATACAT": 0.1582153076961854,
+    "ATAGAT": 0.18948473823243994,
+    "ATATAT": 0.20977461415322154,
+    "ATTAAT": 0.14526019253642602,
+    "ATTTAT": 0.2320497492122867
+   },
+   "n_animals": 6,
+   "mean": 0.1879924071247259,
+   "sd": 0.03211624081883485,
+   "se": 0.013111400410415065,
+   "t": 14.338087560455692,
+   "animals_positive": 6
+  },
+  "d=3": {
+   "label": "separation 3",
+   "per_animal": {
+    "ATAAAT": 0.07840035429693112,
+    "ATACAT": 0.04714648141467686,
+    "ATAGAT": 0.08179608656030168,
+    "ATATAT": 0.0576051731654032,
+    "ATTAAT": 0.059027510234283945,
+    "ATTTAT": 0.20631367821174132
+   },
+   "n_animals": 6,
+   "mean": 0.08838154731388968,
+   "sd": 0.059262391723246814,
+   "se": 0.0241937701098153,
+   "t": 3.6530704769337996,
+   "animals_positive": 6
+  },
+  "d=4": {
+   "label": "separation 4",
+   "per_animal": {
+    "ATAAAT": 0.015974154676516677,
+    "ATACAT": 0.022050847970566615,
+    "ATAGAT": 0.005445694185303012,
+    "ATATAT": 0.001511957336517636,
+    "ATTTAT": 0.2393901399043908
+   },
+   "n_animals": 5,
+   "mean": 0.05687455881465894,
+   "sd": 0.10235650565014286,
+   "se": 0.04577522091461214,
+   "t": 1.242474807947977,
+   "animals_positive": 5
+  }
+ },
+ "terminal_excluded": {
+  "label": "LRRv i -> i+1, terminal module (the literature's LRRVe) removed",
+  "per_animal": {
+   "ATAAAT": 0.7343432990046856,
+   "ATACAT": 0.6423263816271884,
+   "ATAGAT": 0.6755526621740824,
+   "ATATAT": 0.7545234779902081,
+   "ATTAAT": 0.5456704243593311,
+   "ATTTAT": 0.6437449888252266
+  },
+  "n_animals": 6,
+  "mean": 0.6660268723301204,
+  "sd": 0.07501119143077303,
+  "se": 0.030623190667270664,
+  "t": 21.749101181737867,
+  "animals_positive": 6
+ },
+ "cassette": {
+  "catalogue_pairs": 51,
+  "observed_within_cassette_pairs": 27,
+  "distinct_observed_pairs": 11529,
+  "within_share_of_observations": 0.028889745897073316,
+  "median_count_within": 16,
+  "all": {
+   "label": "all pairs",
+   "per_animal": {
+    "ATAAAT": 0.672504757485222,
+    "ATACAT": 0.5940931850544057,
+    "ATAGAT": 0.622451759058426,
+    "ATATAT": 0.7040080059950078,
+    "ATTAAT": 0.5116323105416973,
+    "ATTTAT": 0.6416067521044636
+   },
+   "n_animals": 6,
+   "mean": 0.6243827950398704,
+   "sd": 0.06721074811934602,
+   "se": 0.02743867302052031,
+   "t": 22.755575481836125,
+   "animals_positive": 6
+  },
+  "not_within_cassette": {
+   "label": "pairs not encoded within any catalogued cassette",
+   "per_animal": {
+    "ATAAAT": 0.5681010998194486,
+    "ATACAT": 0.5027179121155183,
+    "ATAGAT": 0.5380257940469494,
+    "ATATAT": 0.5947370549591939,
+    "ATTAAT": 0.4422406737424694,
+    "ATTTAT": 0.5313867711154228
+   },
+   "n_animals": 6,
+   "mean": 0.5295348842998338,
+   "sd": 0.05320456797170133,
+   "se": 0.02172067391931547,
+   "t": 24.37930269874988,
+   "animals_positive": 6
+  },
+  "within_cassette": {
+   "label": "pairs encoded within a cassette",
+   "per_animal": {
+    "ATAAAT": 1.9850780931133016,
+    "ATACAT": 2.0137748934713477,
+    "ATAGAT": 2.0395993200917437,
+    "ATATAT": 1.9689732919018152,
+    "ATTAAT": 1.9643546332882533,
+    "ATTTAT": 1.6446854400733668
+   },
+   "n_animals": 6,
+   "mean": 1.9360776119899714,
+   "sd": 0.14556494927891442,
+   "se": 0.059426641694575746,
+   "t": 32.579286945751974,
+   "animals_positive": 6
+  },
+  "not_within_abundance_matched": {
+   "label": "non-cassette pairs matched on observation count",
+   "per_animal": {
+    "ATAAAT": 0.7254653643866134,
+    "ATACAT": 0.6010500589289453,
+    "ATAGAT": 0.6277001062732174,
+    "ATATAT": 0.72429527037745,
+    "ATTAAT": 0.5045509234424942,
+    "ATTTAT": 0.6103924369816405
+   },
+   "n_animals": 6,
+   "mean": 0.6322423600650601,
+   "sd": 0.08359471356118034,
+   "se": 0.03412739890316818,
+   "t": 18.525946318351455,
+   "animals_positive": 6
+  }
+ }
+}
