@@ -1,0 +1,126 @@
+{
+  "within_one": {
+    "ATAAAT": {
+      "agree_n": 2978,
+      "other_n": 22730,
+      "agree_gain": 0.000700121869100101,
+      "other_standardized": -0.005056809864761962,
+      "gap": 0.005756931733862065,
+      "seen_share": 0.7632639355271995,
+      "other_seen_share": 0.6587374199451053,
+      "strata": 21
+    },
+    "ATACAT": {
+      "agree_n": 1136,
+      "other_n": 10738,
+      "agree_gain": 0.025741075740651136,
+      "other_standardized": 0.004153704629393707,
+      "gap": 0.02158737111125742,
+      "seen_share": 0.7948943661971831,
+      "other_seen_share": 0.6505317198386505,
+      "strata": 28
+    },
+    "ATAGAT": {
+      "agree_n": 761,
+      "other_n": 8273,
+      "agree_gain": -0.026337038334415995,
+      "other_standardized": -0.035444617108984645,
+      "gap": 0.009107578774568642,
+      "seen_share": 0.7871222076215506,
+      "other_seen_share": 0.6359329867128827,
+      "strata": 22
+    },
+    "ATATAT": {
+      "agree_n": 1440,
+      "other_n": 13108,
+      "agree_gain": 0.023498604391772017,
+      "other_standardized": -0.001462558835263847,
+      "gap": 0.024961163227035867,
+      "seen_share": 0.7361111111111112,
+      "other_seen_share": 0.6174150485436893,
+      "strata": 31
+    },
+    "ATTAAT": {
+      "agree_n": 1070,
+      "other_n": 8134,
+      "agree_gain": 0.014304842096240966,
+      "other_standardized": -0.0015149202688303923,
+      "gap": 0.015819762365071367,
+      "seen_share": 0.6906542056074766,
+      "other_seen_share": 0.6102941176470589,
+      "strata": 14
+    },
+    "ATTTAT": {
+      "agree_n": 1028,
+      "other_n": 8780,
+      "agree_gain": 0.010374080495159843,
+      "other_standardized": 0.006021499380564694,
+      "gap": 0.004352581114595148,
+      "seen_share": 0.72568093385214,
+      "other_seen_share": 0.5807822202854341,
+      "strata": 25
+    }
+  },
+  "exact": {
+    "ATAAAT": {
+      "agree_n": 1781,
+      "other_n": 23927,
+      "agree_gain": 0.01576560784290364,
+      "other_standardized": -0.006062568276921837,
+      "gap": 0.02182817611982548,
+      "seen_share": 0.7748455923638405,
+      "other_seen_share": 0.6630641821946169,
+      "strata": 21
+    },
+    "ATACAT": {
+      "agree_n": 737,
+      "other_n": 10885,
+      "agree_gain": 0.019810731578369656,
+      "other_standardized": 0.005038870093402666,
+      "gap": 0.01477186148496699,
+      "seen_share": 0.8005427408412483,
+      "other_seen_share": 0.6552578048996197,
+      "strata": 21
+    },
+    "ATAGAT": {
+      "agree_n": 431,
+      "other_n": 8009,
+      "agree_gain": -0.05475024092058533,
+      "other_standardized": -0.027571895950669993,
+      "gap": -0.02717834496991535,
+      "seen_share": 0.7703016241299304,
+      "other_seen_share": 0.6422927100723428,
+      "strata": 16
+    },
+    "ATATAT": {
+      "agree_n": 861,
+      "other_n": 13493,
+      "agree_gain": 0.018383738589854332,
+      "other_standardized": 0.0012688510143066512,
+      "gap": 0.01711488757554768,
+      "seen_share": 0.7317073170731707,
+      "other_seen_share": 0.6226840078471264,
+      "strata": 25
+    },
+    "ATTAAT": {
+      "agree_n": 615,
+      "other_n": 8589,
+      "agree_gain": 0.0016611238836396161,
+      "other_standardized": 0.0010390939387923703,
+      "gap": 0.000622029944847243,
+      "seen_share": 0.6536585365853659,
+      "other_seen_share": 0.6170723345903325,
+      "strata": 14
+    },
+    "ATTTAT": {
+      "agree_n": 644,
+      "other_n": 9016,
+      "agree_gain": 0.012604035553958686,
+      "other_standardized": 0.004495155337408808,
+      "gap": 0.008108880216549878,
+      "seen_share": 0.7375776397515528,
+      "other_seen_share": 0.5857994353236432,
+      "strata": 20
+    }
+  }
+}

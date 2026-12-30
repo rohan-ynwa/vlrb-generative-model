@@ -1,0 +1,8 @@
+{
+  "scope": "Post hoc supplementary count benchmark. The primary ID results and ESM seed 41 were known when designing it. No new animal is available.",
+  "population": "Same outer folds, frozen vocabulary, targets, complete-row sharing criterion and seed then animal averages as the main comparison. Fit on j>=2. Report private j>=3, j>=4, k=4 and shared j>=3 separately.",
+  "history": "C0 uses k, j, NT presence and NT and LRR1 labels. C1 adds the preceding variable label. C2 extends to two preceding labels, Cfull extends to the complete variable prefix.",
+  "smoothing": "For C0 shrink layout+position to the variable marginal. For C1 use the existing pooled predecessor and layout+position+predecessor estimates. For each extend the context by LRR1, then NT. Mix C1 with C0 by a single weight chosen among 0, 0.1, ...,1 on C0. C2 shrinks the joint two-previous and upstream context towards C1, Cfull the full joint context towards C2. Use each level only where it adds context. No tuning on the test animal.",
+  "selection": "Same five inner animal splits and training-only public masks as counts.py. Minimize mean inner validation loss sequentially, using original smoothing grid including infinity. Use eligible j>=2 for C0/C1, j>=3 for C2 and j>=4 for Cfull.",
+  "contrasts": "C0-C1, C1-C2, C1-Cfull, C1-T1 and Cfull-Tfull on the identical targets. Also report the original layout-specific and two-previous controls. This measures particular fitted predictors, not necessity of an architecture."
+}

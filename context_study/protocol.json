@@ -1,0 +1,13 @@
+{
+  "study": "LRRv-history-v1",
+  "arms": ["T0", "T1", "Tfull"],
+  "primary": "T1 minus Tfull raw log loss in bits per private LRRv target j>=3, seed then animal macro average",
+  "secondary": ["j>=4", "k=4,j>=3", "by k", "internal vs terminal", "all rows including public", "T0 minus T1 j>=2 and j>=3"],
+  "seeds": [0, 1, 2],
+  "network": {"width": 256, "layers": 4, "heads": 4, "dropout": 0.1},
+  "optimizer": {"steps": 3000, "batch": 2048, "lr": 0.0003, "decay": 0.01},
+  "training": "Uniform shuffled variable targets from five animals, fixed number of steps, no early stopping",
+  "practical_perplexity_reduction": 0.01,
+  "decision": "Report all six paired differences and leave-one-out means. Flag a useful gain only if the equal-animal mean exceeds -log2(0.99), at least five animal means are positive, and all leave-one-animal-out means are positive. Exploratory descriptive criterion, not a significance or equivalence test.",
+  "expected_private_targets": {"3": 81588, "4": 23438}
+}

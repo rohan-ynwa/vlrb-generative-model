@@ -1,0 +1,17 @@
+{
+  "scope": "Seeds 42 and 43 replicate the exploratory seed 41 on the same six animals. All fits include the four original conditions and the unchanged update budget.",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "metric": "Average paired per-animal contrasts within each seed and report the mean and sample SD of the three six-animal averages. Separately average seeds per animal, report each animal, and count positive animal means. No independence assumption on folds or seed by animal combinations.",
+  "contrasts": [
+    "history_pre",
+    "history_random",
+    "transfer_one",
+    "transfer_full",
+    "interaction"
+  ],
+  "interpretation": "Secondary analysis only. Pretraining may lower prediction error at both input lengths without a positive marginal return to longer history. Report all seed estimates, regardless of direction."
+}

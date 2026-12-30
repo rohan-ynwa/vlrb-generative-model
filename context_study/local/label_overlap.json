@@ -1,0 +1,111 @@
+{
+  "modules": "9d032241bab0b515911562f98fb17576366cc31f6d6de40a63be3b4b456833a1",
+  "folds": {
+    "ATAAAT": {
+      "source": "8418de0afd33804cfbcb09f25087ab9826caffd01c413b6f91e3af947ce11cad",
+      "counts": {
+        "private_rows": 19305,
+        "private_targets": 25931,
+        "shared_rows": 2551,
+        "shared_targets": 2688,
+        "exact_rows": 40,
+        "exact_targets": 46
+      },
+      "shared_excluding_exact": [
+        0.037111486894687094,
+        0.03768101958538826,
+        0.03380418430381958
+      ]
+    },
+    "ATACAT": {
+      "source": "0a6658ef36c7aa450c248fcf0b6221f272af32d80e6e4c072e859655eb3136d9",
+      "counts": {
+        "shared_rows": 1682,
+        "shared_targets": 1788,
+        "private_rows": 8491,
+        "private_targets": 12044,
+        "exact_rows": 26,
+        "exact_targets": 29
+      },
+      "shared_excluding_exact": [
+        0.034045387696398914,
+        0.05215564936634547,
+        0.06473633108947167
+      ]
+    },
+    "ATAGAT": {
+      "source": "a385b14b5bbe82c907fbf84400a97a9dccc377d889dbc4b53ce0facc781b7a1a",
+      "counts": {
+        "private_rows": 6076,
+        "private_targets": 9416,
+        "shared_rows": 3214,
+        "shared_targets": 4031,
+        "exact_rows": 13,
+        "exact_targets": 17
+      },
+      "shared_excluding_exact": [
+        0.0895627170557892,
+        0.07227431401520663,
+        0.076650447626246
+      ]
+    },
+    "ATATAT": {
+      "source": "7ea1dce3ad913393d0f7c322b8b86be7f9c12ddddd669fe940d0daf56c18f2bc",
+      "counts": {
+        "shared_rows": 3281,
+        "shared_targets": 3657,
+        "private_rows": 10062,
+        "private_targets": 14624,
+        "exact_rows": 57,
+        "exact_targets": 74
+      },
+      "shared_excluding_exact": [
+        0.06217438326757804,
+        0.05883395426719793,
+        0.055061874851447916
+      ]
+    },
+    "ATTAAT": {
+      "source": "b6b197a654d36eba8cda797bd02e6ed339bd01e138b7bbe3e8b99736b8bdea58",
+      "counts": {
+        "private_rows": 7472,
+        "private_targets": 9366,
+        "shared_rows": 2377,
+        "shared_targets": 2516,
+        "exact_rows": 26,
+        "exact_targets": 38
+      },
+      "shared_excluding_exact": [
+        0.02400842829125243,
+        0.04267014886035316,
+        0.02894192275813275
+      ]
+    },
+    "ATTTAT": {
+      "source": "752bec67e372d5531e9d82cbcf69138dee7d277410760a132a097f018b2fa555",
+      "counts": {
+        "private_rows": 6744,
+        "private_targets": 10207,
+        "shared_rows": 1411,
+        "shared_targets": 1520,
+        "exact_rows": 46,
+        "exact_targets": 72
+      },
+      "shared_excluding_exact": [
+        0.02813750707722193,
+        0.01503608134477906,
+        0.0286190872054782
+      ]
+    }
+  },
+  "total": {
+    "private_rows": 58150,
+    "private_targets": 81588,
+    "shared_rows": 14516,
+    "shared_targets": 16200,
+    "exact_rows": 208,
+    "exact_targets": 276
+  },
+  "mean": 0.04675027364204413,
+  "seed_sd": 0.0010974916072615192
+}

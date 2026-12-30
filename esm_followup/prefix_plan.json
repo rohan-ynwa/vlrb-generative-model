@@ -1,0 +1,13 @@
+{
+  "question": "Do older variable identities improve predictions for unseen complete rows across animals under ESM-2?",
+  "scope": "Exploratory. Original study results already known. No hyperparameter selection or early stopping on outer folds.",
+  "model": "ESM-2 t6 8M, fine-tune encoder on isolated prefix of training-vocabulary representative sequences",
+  "encoder_sha256": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+  "arms": ["pre_one", "pre_full", "random_one", "random_full"],
+  "seed": 41, "global_batch": 256, "steps": 512,
+  "encoder_lr": 0.0001, "head_lr": 0.001, "weight_decay": 0.01,
+  "training": "All j>=2. Sample j according to its training target frequency, then a global batch of rows with replacement at that j. Same schedule in all arms. Fixed upstream IDs, k and j in all heads.",
+  "primary": "Private j>=3, mean of per-animal pre_one minus pre_full log loss in bits. Positive favors full history.",
+  "secondary": "Random history gain, interaction, pretraining gains, j>=4, k4, shared, seen and novel prefixes. Six animals, one seed. No equivalence test.",
+  "distributed": "2 Gloo-free NCCL ranks, one per node, all trainable encoder and head parameters synchronized. Single-GPU timing on the same first-fold training examples. Synchronized SGD equivalence probe before AdamW runs."
+}

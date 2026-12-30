@@ -1,0 +1,72 @@
+{
+  "threshold": 0.75,
+  "module_table": "9d032241bab0b515911562f98fb17576366cc31f6d6de40a63be3b4b456833a1",
+  "folds": {
+    "ATAAAT": {
+      "corpus": "8418de0afd33804cfbcb09f25087ab9826caffd01c413b6f91e3af947ce11cad",
+      "checked_variable_tokens": 527630,
+      "rows": 242744,
+      "clustering_animals": [
+        "ATAGAT",
+        "ATATAT",
+        "ATTAAT",
+        "ATTTAT"
+      ]
+    },
+    "ATACAT": {
+      "corpus": "0a6658ef36c7aa450c248fcf0b6221f272af32d80e6e4c072e859655eb3136d9",
+      "checked_variable_tokens": 522293,
+      "rows": 239089,
+      "clustering_animals": [
+        "ATAAAT",
+        "ATATAT",
+        "ATTAAT",
+        "ATTTAT"
+      ]
+    },
+    "ATAGAT": {
+      "corpus": "8588a05b6a941e0816fcb637cdf15ba4bd248d75bdfaad45b509bc580a9cff59",
+      "checked_variable_tokens": 416707,
+      "rows": 183527,
+      "clustering_animals": [
+        "ATAAAT",
+        "ATACAT",
+        "ATTAAT",
+        "ATTTAT"
+      ]
+    },
+    "ATATAT": {
+      "corpus": "7ea1dce3ad913393d0f7c322b8b86be7f9c12ddddd669fe940d0daf56c18f2bc",
+      "checked_variable_tokens": 430678,
+      "rows": 192245,
+      "clustering_animals": [
+        "ATAAAT",
+        "ATACAT",
+        "ATAGAT",
+        "ATTTAT"
+      ]
+    },
+    "ATTAAT": {
+      "corpus": "b6b197a654d36eba8cda797bd02e6ed339bd01e138b7bbe3e8b99736b8bdea58",
+      "checked_variable_tokens": 456769,
+      "rows": 205280,
+      "clustering_animals": [
+        "ATAAAT",
+        "ATACAT",
+        "ATAGAT",
+        "ATATAT"
+      ]
+    },
+    "ATTTAT": {
+      "corpus": "752bec67e372d5531e9d82cbcf69138dee7d277410760a132a097f018b2fa555",
+      "checked_variable_tokens": 504286,
+      "rows": 230077,
+      "clustering_animals": [
+        "ATACAT",
+        "ATAGAT",
+        "ATATAT",
+        "ATTAAT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1150 @@
+{
+  "plan": {
+    "question": "Do older variable identities improve predictions for unseen complete rows across animals under ESM-2?",
+    "scope": "Exploratory. Original study results already known. No hyperparameter selection or early stopping on outer folds.",
+    "model": "ESM-2 t6 8M, fine-tune encoder on isolated prefix of training-vocabulary representative sequences",
+    "encoder_sha256": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+    "arms": [
+      "pre_one",
+      "pre_full",
+      "random_one",
+      "random_full"
+    ],
+    "seed": 42,
+    "global_batch": 256,
+    "steps": 512,
+    "encoder_lr": 0.0001,
+    "head_lr": 0.001,
+    "weight_decay": 0.01,
+    "training": "All j>=2. Sample j according to its training target frequency, then a global batch of rows with replacement at that j. Same schedule in all arms. Fixed upstream IDs, k and j in all heads.",
+    "primary": "Private j>=3, mean of per-animal pre_one minus pre_full log loss in bits. Positive favors full history.",
+    "secondary": "Random history gain, interaction, pretraining gains, j>=4, k4, shared, seen and novel prefixes. Six animals, one seed. No equivalence test.",
+    "distributed": "2 Gloo-free NCCL ranks, one per node, all trainable encoder and head parameters synchronized. Single-GPU timing on the same first-fold training examples. Synchronized SGD equivalence probe before AdamW runs."
+  },
+  "benchmark": {
+    "one": {
+      "seconds": 1.3174819860000184,
+      "targets_per_sec": 5829.30171464211
+    },
+    "two": {
+      "seconds": 2.0096664428710938,
+      "targets_per_sec": 3821.529700733834
+    },
+    "step_delta": 2.9802322387695312e-08,
+    "hashes": [
+      "4376c7109156be396af9b6d8822c3e461503d3172f12e4c6ac16881c0af3ef32",
+      "4376c7109156be396af9b6d8822c3e461503d3172f12e4c6ac16881c0af3ef32"
+    ],
+    "global_batch": 256,
+    "steps_timed": 30,
+    "speedup": 0.6555724661042797
+  },
+  "groups": {
+    "primary": {
+      "n": {
+        "ATAAAT": 25931,
+        "ATACAT": 12044,
+        "ATAGAT": 9416,
+        "ATATAT": 14624,
+        "ATTAAT": 9366,
+        "ATTTAT": 10207
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 4.053659875125312,
+          "ATACAT": 4.415168795353733,
+          "ATAGAT": 3.292666480103436,
+          "ATATAT": 4.256872213398987,
+          "ATTAAT": 4.427407301014795,
+          "ATTTAT": 4.169896066083335
+        },
+        "pre_full": {
+          "ATAAAT": 4.252320902256357,
+          "ATACAT": 4.464535908648582,
+          "ATAGAT": 3.3247852958651762,
+          "ATATAT": 4.270192452611889,
+          "ATTAAT": 4.468895990280144,
+          "ATTTAT": 4.189358182702561
+        },
+        "random_one": {
+          "ATAAAT": 4.146743403284297,
+          "ATACAT": 4.500393750188406,
+          "ATAGAT": 3.3506966321709344,
+          "ATATAT": 4.403232717889624,
+          "ATTAAT": 4.505508113684487,
+          "ATTTAT": 4.249230829264249
+        },
+        "random_full": {
+          "ATAAAT": 4.2464610311728475,
+          "ATACAT": 4.573596333940654,
+          "ATAGAT": 3.3850290215449186,
+          "ATATAT": 4.45358501995875,
+          "ATTAAT": 4.53827331243331,
+          "ATTTAT": 4.353736203798005
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.19866102713104442,
+          "ATACAT": -0.04936711329484884,
+          "ATAGAT": -0.03211881576174001,
+          "ATATAT": -0.013320239212901964,
+          "ATTAAT": -0.04148868926534894,
+          "ATTTAT": -0.019462116619226595
+        },
+        "history_random": {
+          "ATAAAT": -0.09971762788854992,
+          "ATACAT": -0.07320258375224777,
+          "ATAGAT": -0.034332389373984265,
+          "ATATAT": -0.050352302069125665,
+          "ATTAAT": -0.03276519874882346,
+          "ATTTAT": -0.1045053745337554
+        },
+        "interaction": {
+          "ATAAAT": -0.09894339924249448,
+          "ATACAT": 0.02383547045739893,
+          "ATAGAT": 0.002213573612244254,
+          "ATATAT": 0.0370320628562237,
+          "ATTAAT": -0.008723490516525483,
+          "ATTTAT": 0.08504325791452881
+        },
+        "transfer_one": {
+          "ATAAAT": 0.09308352815898475,
+          "ATACAT": 0.08522495483467371,
+          "ATAGAT": 0.058030152067497766,
+          "ATATAT": 0.1463605044906372,
+          "ATTAAT": 0.0781008126696911,
+          "ATTTAT": 0.07933476318091452
+        },
+        "transfer_full": {
+          "ATAAAT": -0.005859871083509724,
+          "ATACAT": 0.10906042529207263,
+          "ATAGAT": 0.06024372567974202,
+          "ATATAT": 0.1833925673468609,
+          "ATTAAT": 0.06937732215316561,
+          "ATTTAT": 0.16437802109544333
+        }
+      },
+      "targets": 81588,
+      "means": {
+        "pre_one": 4.102611788513267,
+        "pre_full": 4.1616814553941195,
+        "random_one": 4.1926342410803334,
+        "random_full": 4.258446820474747,
+        "history_pre": -0.059069666880851794,
+        "history_random": -0.06581257939441441,
+        "interaction": 0.00674291251356262,
+        "transfer_one": 0.09002245256706652,
+        "transfer_full": 0.09676536508062912
+      },
+      "wins": {
+        "history_pre": 0,
+        "history_random": 0,
+        "interaction": 4,
+        "transfer_one": 6,
+        "transfer_full": 5
+      }
+    },
+    "j4": {
+      "n": {
+        "ATAAAT": 6626,
+        "ATACAT": 3553,
+        "ATAGAT": 3340,
+        "ATATAT": 4562,
+        "ATTAAT": 1894,
+        "ATTTAT": 3463
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 3.873801694415485,
+          "ATACAT": 4.204899211534997,
+          "ATAGAT": 2.6495926810227735,
+          "ATATAT": 3.7126072516843696,
+          "ATTAAT": 3.706260315063896,
+          "ATTTAT": 4.101688620910574
+        },
+        "pre_full": {
+          "ATAAAT": 4.178290016989656,
+          "ATACAT": 4.334864523369256,
+          "ATAGAT": 2.6793833820762747,
+          "ATATAT": 3.7321135602982904,
+          "ATTAAT": 3.7606614607567246,
+          "ATTTAT": 4.1236494249800595
+        },
+        "random_one": {
+          "ATAAAT": 3.9380845923978613,
+          "ATACAT": 4.278028203590199,
+          "ATAGAT": 2.701858831774778,
+          "ATATAT": 3.8222318513156393,
+          "ATTAAT": 3.8202444639896784,
+          "ATTTAT": 4.189571688097043
+        },
+        "random_full": {
+          "ATAAAT": 4.110029837364539,
+          "ATACAT": 4.461849274465019,
+          "ATAGAT": 2.774562777413758,
+          "ATATAT": 3.9916766258001535,
+          "ATTAAT": 3.9076247358882266,
+          "ATTTAT": 4.401992811358563
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.3044883225741719,
+          "ATACAT": -0.12996531183425888,
+          "ATAGAT": -0.029790701053501248,
+          "ATATAT": -0.019506308613920723,
+          "ATTAAT": -0.05440114569282818,
+          "ATTTAT": -0.02196080406948627
+        },
+        "history_random": {
+          "ATAAAT": -0.1719452449666781,
+          "ATACAT": -0.18382107087482022,
+          "ATAGAT": -0.07270394563897999,
+          "ATATAT": -0.1694447744845142,
+          "ATTAAT": -0.08738027189854816,
+          "ATTTAT": -0.21242112326152018
+        },
+        "interaction": {
+          "ATAAAT": -0.1325430776074938,
+          "ATACAT": 0.05385575904056132,
+          "ATAGAT": 0.04291324458547873,
+          "ATATAT": 0.14993846587059348,
+          "ATTAAT": 0.03297912620571997,
+          "ATTTAT": 0.1904603191920339
+        },
+        "transfer_one": {
+          "ATAAAT": 0.06428289798237642,
+          "ATACAT": 0.07312899205520175,
+          "ATAGAT": 0.052266150752004394,
+          "ATATAT": 0.10962459963126985,
+          "ATTAAT": 0.113984148925782,
+          "ATTTAT": 0.08788306718647003
+        },
+        "transfer_full": {
+          "ATAAAT": -0.06826017962511738,
+          "ATACAT": 0.12698475109576307,
+          "ATAGAT": 0.09517939533748312,
+          "ATATAT": 0.2595630655018633,
+          "ATTAAT": 0.14696327513150198,
+          "ATTTAT": 0.2783433863785039
+        }
+      },
+      "targets": 23438,
+      "means": {
+        "pre_one": 3.7081416291053486,
+        "pre_full": 3.801493728078377,
+        "random_one": 3.791669938527533,
+        "random_full": 3.9412893437150434,
+        "history_pre": -0.09335209897302787,
+        "history_random": -0.14961940518751013,
+        "interaction": 0.05626730621448226,
+        "transfer_one": 0.08352830942218407,
+        "transfer_full": 0.13979561563666634
+      },
+      "wins": {
+        "history_pre": 0,
+        "history_random": 0,
+        "interaction": 5,
+        "transfer_one": 6,
+        "transfer_full": 5
+      }
+    },
+    "k4": {
+      "n": {
+        "ATAAAT": 8714,
+        "ATACAT": 4080,
+        "ATAGAT": 3692,
+        "ATATAT": 5750,
+        "ATTAAT": 2950,
+        "ATTTAT": 3604
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 4.140614631587701,
+          "ATACAT": 4.463260363440449,
+          "ATAGAT": 3.3276707312709704,
+          "ATATAT": 4.065074205695935,
+          "ATTAAT": 4.46913438769973,
+          "ATTTAT": 4.087745143896274
+        },
+        "pre_full": {
+          "ATAAAT": 4.380673541047238,
+          "ATACAT": 4.551364555850844,
+          "ATAGAT": 3.352784038137923,
+          "ATATAT": 4.089895509785932,
+          "ATTAAT": 4.523237630327911,
+          "ATTTAT": 4.139446038446316
+        },
+        "random_one": {
+          "ATAAAT": 4.262467912777263,
+          "ATACAT": 4.548657375219844,
+          "ATAGAT": 3.378559721924389,
+          "ATATAT": 4.209260730245839,
+          "ATTAAT": 4.567613362008232,
+          "ATTTAT": 4.156385313262765
+        },
+        "random_full": {
+          "ATAAAT": 4.394353128690935,
+          "ATACAT": 4.57537473972097,
+          "ATAGAT": 3.4034272299177406,
+          "ATATAT": 4.249641092467567,
+          "ATTAAT": 4.616351684487378,
+          "ATTTAT": 4.259641749921309
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.24005890945953762,
+          "ATACAT": -0.08810419241039484,
+          "ATAGAT": -0.02511330686695268,
+          "ATATAT": -0.024821304089997127,
+          "ATTAAT": -0.054103242628181634,
+          "ATTTAT": -0.051700894550040996
+        },
+        "history_random": {
+          "ATAAAT": -0.1318852159136721,
+          "ATACAT": -0.02671736450112589,
+          "ATAGAT": -0.0248675079933516,
+          "ATATAT": -0.0403803622217282,
+          "ATTAAT": -0.04873832247914525,
+          "ATTTAT": -0.10325643665854459
+        },
+        "interaction": {
+          "ATAAAT": -0.10817369354586549,
+          "ATACAT": -0.06138682790926895,
+          "ATAGAT": -0.00024579887360108376,
+          "ATATAT": 0.015559058131731075,
+          "ATTAAT": -0.0053649201490363835,
+          "ATTTAT": 0.05155554210850359
+        },
+        "transfer_one": {
+          "ATAAAT": 0.1218532811895625,
+          "ATACAT": 0.08539701177939481,
+          "ATAGAT": 0.050888990653418446,
+          "ATATAT": 0.14418652454990408,
+          "ATTAAT": 0.09847897430850287,
+          "ATTTAT": 0.06864016936649026
+        },
+        "transfer_full": {
+          "ATAAAT": 0.013679587643697005,
+          "ATACAT": 0.024010183870125854,
+          "ATAGAT": 0.05064319177981737,
+          "ATATAT": 0.15974558268163516,
+          "ATTAAT": 0.0931140541594665,
+          "ATTTAT": 0.12019571147499385
+        }
+      },
+      "targets": 28790,
+      "means": {
+        "pre_one": 4.09224991059851,
+        "pre_full": 4.172900218932694,
+        "random_one": 4.187157402573056,
+        "random_full": 4.24979827086765,
+        "history_pre": -0.08065030833418414,
+        "history_random": -0.0626408682945946,
+        "interaction": -0.018009440039589538,
+        "transfer_one": 0.09490749197454547,
+        "transfer_full": 0.07689805193495595
+      },
+      "wins": {
+        "history_pre": 0,
+        "history_random": 0,
+        "interaction": 2,
+        "transfer_one": 6,
+        "transfer_full": 6
+      }
+    },
+    "seen": {
+      "n": {
+        "ATAAAT": 17393,
+        "ATACAT": 7999,
+        "ATAGAT": 6103,
+        "ATATAT": 9200,
+        "ATTAAT": 5802,
+        "ATTTAT": 6077
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 4.14414777154756,
+          "ATACAT": 4.496577259043684,
+          "ATAGAT": 3.710570102672601,
+          "ATATAT": 4.599752715633291,
+          "ATTAAT": 4.781518798462259,
+          "ATTTAT": 4.244722815078155
+        },
+        "pre_full": {
+          "ATAAAT": 4.288424560104849,
+          "ATACAT": 4.52145061655647,
+          "ATAGAT": 3.734113549967755,
+          "ATATAT": 4.60809546219347,
+          "ATTAAT": 4.818703813182678,
+          "ATTTAT": 4.270006366541815
+        },
+        "random_one": {
+          "ATAAAT": 4.218334860198865,
+          "ATACAT": 4.568243170486106,
+          "ATAGAT": 3.7762469247523125,
+          "ATATAT": 4.750779280590461,
+          "ATTAAT": 4.834811164269089,
+          "ATTTAT": 4.3082198668777805
+        },
+        "random_full": {
+          "ATAAAT": 4.290136665300727,
+          "ATACAT": 4.598941445019753,
+          "ATAGAT": 3.7810086571553017,
+          "ATATAT": 4.747642461932061,
+          "ATTAAT": 4.851142691911183,
+          "ATTTAT": 4.347059232270615
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.1442767885572879,
+          "ATACAT": -0.024873357512786146,
+          "ATAGAT": -0.023543447295154056,
+          "ATATAT": -0.008342746560178374,
+          "ATTAAT": -0.03718501472041802,
+          "ATTTAT": -0.025283551463660823
+        },
+        "history_random": {
+          "ATAAAT": -0.07180180510186152,
+          "ATACAT": -0.03069827453364751,
+          "ATAGAT": -0.004761732402989342,
+          "ATATAT": 0.0031368186583985453,
+          "ATTAAT": -0.016331527642093495,
+          "ATTTAT": -0.03883936539283447
+        },
+        "interaction": {
+          "ATAAAT": -0.07247498345542638,
+          "ATACAT": 0.005824917020861365,
+          "ATAGAT": -0.018781714892164715,
+          "ATATAT": -0.01147956521857692,
+          "ATTAAT": -0.020853487078324524,
+          "ATTTAT": 0.013555813929173646
+        },
+        "transfer_one": {
+          "ATAAAT": 0.07418708865130427,
+          "ATACAT": 0.07166591144242217,
+          "ATAGAT": 0.06567682207971152,
+          "ATATAT": 0.1510265649571691,
+          "ATTAAT": 0.05329236580683024,
+          "ATTTAT": 0.06349705179962603
+        },
+        "transfer_full": {
+          "ATAAAT": 0.0017121051958778868,
+          "ATACAT": 0.07749082846328353,
+          "ATAGAT": 0.0468951071875468,
+          "ATATAT": 0.13954699973859216,
+          "ATTAAT": 0.03243887872850572,
+          "ATTTAT": 0.07705286572879967
+        }
+      },
+      "targets": 52574,
+      "means": {
+        "pre_one": 4.329548243739592,
+        "pre_full": 4.373465728091173,
+        "random_one": 4.409439211195769,
+        "random_full": 4.4359885255982725,
+        "history_pre": -0.04391748435158089,
+        "history_random": -0.02654931440250463,
+        "interaction": -0.017368169949076258,
+        "transfer_one": 0.07989096745617723,
+        "transfer_full": 0.06252279750710095
+      },
+      "wins": {
+        "history_pre": 0,
+        "history_random": 1,
+        "interaction": 2,
+        "transfer_one": 6,
+        "transfer_full": 6
+      }
+    },
+    "new": {
+      "n": {
+        "ATAAAT": 8538,
+        "ATACAT": 4045,
+        "ATAGAT": 3313,
+        "ATATAT": 5424,
+        "ATTAAT": 3564,
+        "ATTTAT": 4130
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 3.8693244356228336,
+          "ATACAT": 4.254183306835583,
+          "ATAGAT": 2.522830739524019,
+          "ATATAT": 3.6752902405826884,
+          "ATTAAT": 3.850932859883991,
+          "ATTTAT": 4.059793849705243
+        },
+        "pre_full": {
+          "ATAAAT": 4.178773125147102,
+          "ATACAT": 4.351986897880918,
+          "ATAGAT": 2.5707465591347094,
+          "ATATAT": 3.6970531295752838,
+          "ATTAAT": 3.8994276994607002,
+          "ATTTAT": 4.070690140767659
+        },
+        "random_one": {
+          "ATAAAT": 4.000902432317434,
+          "ATACAT": 4.3662213118790625,
+          "ATAGAT": 2.5667746775605655,
+          "ATATAT": 3.8137363357274383,
+          "ATTAAT": 3.969420487564433,
+          "ATTTAT": 4.162432673918625
+        },
+        "random_full": {
+          "ATAAAT": 4.157488168162048,
+          "ATACAT": 4.52347629845939,
+          "ATAGAT": 2.655580269317279,
+          "ATATAT": 3.9548150225113914,
+          "ATTAAT": 4.028938817559398,
+          "ATTTAT": 4.36356089047402
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.30944868952426846,
+          "ATACAT": -0.09780359104533573,
+          "ATAGAT": -0.047915819610690843,
+          "ATATAT": -0.021762888992595375,
+          "ATTAAT": -0.04849483957670955,
+          "ATTTAT": -0.010896291062416234
+        },
+        "history_random": {
+          "ATAAAT": -0.15658573584461358,
+          "ATACAT": -0.15725498658032772,
+          "ATAGAT": -0.08880559175671353,
+          "ATATAT": -0.14107868678395288,
+          "ATTAAT": -0.05951832999496467,
+          "ATTTAT": -0.2011282165553962
+        },
+        "interaction": {
+          "ATAAAT": -0.15286295367965488,
+          "ATACAT": 0.059451395534992,
+          "ATAGAT": 0.040889772146022685,
+          "ATATAT": 0.1193157977913575,
+          "ATTAAT": 0.011023490418255117,
+          "ATTTAT": 0.19023192549297996
+        },
+        "transfer_one": {
+          "ATAAAT": 0.13157799669460046,
+          "ATACAT": 0.11203800504347966,
+          "ATAGAT": 0.0439439380365468,
+          "ATATAT": 0.1384460951447498,
+          "ATTAAT": 0.11848762768044269,
+          "ATTTAT": 0.10263882421338187
+        },
+        "transfer_full": {
+          "ATAAAT": -0.02128495698505443,
+          "ATACAT": 0.17148940057847165,
+          "ATAGAT": 0.08483371018256948,
+          "ATATAT": 0.2577618929361073,
+          "ATTAAT": 0.1295111180986978,
+          "ATTTAT": 0.29287074970636184
+        }
+      },
+      "targets": 29014,
+      "means": {
+        "pre_one": 3.7053925720257266,
+        "pre_full": 3.7947795919943954,
+        "random_one": 3.8132479864945936,
+        "random_full": 3.9473099110805876,
+        "history_pre": -0.08938701996866937,
+        "history_random": -0.13406192458599475,
+        "interaction": 0.044674904617325394,
+        "transfer_one": 0.10785541446886687,
+        "transfer_full": 0.15253031908619227
+      },
+      "wins": {
+        "history_pre": 0,
+        "history_random": 0,
+        "interaction": 5,
+        "transfer_one": 6,
+        "transfer_full": 5
+      }
+    },
+    "shared": {
+      "n": {
+        "ATAAAT": 2688,
+        "ATACAT": 1788,
+        "ATAGAT": 4031,
+        "ATATAT": 3657,
+        "ATTAAT": 2516,
+        "ATTTAT": 1520
+      },
+      "loss": {
+        "pre_one": {
+          "ATAAAT": 2.2868182921748876,
+          "ATACAT": 2.5100335376232996,
+          "ATAGAT": 1.5942818564668952,
+          "ATATAT": 2.305723273528178,
+          "ATTAAT": 2.1313301046176805,
+          "ATTTAT": 2.0005445948201475
+        },
+        "pre_full": {
+          "ATAAAT": 2.509449422137723,
+          "ATACAT": 2.520564821669603,
+          "ATAGAT": 1.5253248123969134,
+          "ATATAT": 2.3007732778848733,
+          "ATTAAT": 2.1068300002925278,
+          "ATTTAT": 2.0038090390729177
+        },
+        "random_one": {
+          "ATAAAT": 2.3488694070672085,
+          "ATACAT": 2.5801077242815653,
+          "ATAGAT": 1.6061452048934888,
+          "ATATAT": 2.3111433432235526,
+          "ATTAAT": 2.2511951670314176,
+          "ATTTAT": 2.0391464858168833
+        },
+        "random_full": {
+          "ATAAAT": 2.4818072727205056,
+          "ATACAT": 2.6336223404235737,
+          "ATAGAT": 1.5668497887927288,
+          "ATATAT": 2.4032812616885897,
+          "ATTAAT": 2.2999533903403786,
+          "ATTTAT": 2.178983462003893
+        }
+      },
+      "difference": {
+        "history_pre": {
+          "ATAAAT": -0.22263112996283563,
+          "ATACAT": -0.010531284046303106,
+          "ATAGAT": 0.0689570440699817,
+          "ATATAT": 0.0049499956433046765,
+          "ATTAAT": 0.024500104325152757,
+          "ATTTAT": -0.003264444252770198
+        },
+        "history_random": {
+          "ATAAAT": -0.13293786565329702,
+          "ATACAT": -0.05351461614200833,
+          "ATAGAT": 0.039295416100759775,
+          "ATATAT": -0.09213791846503708,
+          "ATTAAT": -0.04875822330896101,
+          "ATTTAT": -0.13983697618700955
+        },
+        "interaction": {
+          "ATAAAT": -0.08969326430953861,
+          "ATACAT": 0.04298333209570522,
+          "ATAGAT": 0.029661627969221924,
+          "ATATAT": 0.09708791410834176,
+          "ATTAAT": 0.07325832763411377,
+          "ATTTAT": 0.13657253193423935
+        },
+        "transfer_one": {
+          "ATAAAT": 0.06205111489232097,
+          "ATACAT": 0.07007418665826587,
+          "ATAGAT": 0.011863348426593501,
+          "ATATAT": 0.005420069695374729,
+          "ATTAAT": 0.11986506241373718,
+          "ATTTAT": 0.03860189099673574
+        },
+        "transfer_full": {
+          "ATAAAT": -0.027642149417217644,
+          "ATACAT": 0.11305751875397109,
+          "ATAGAT": 0.04152497639581543,
+          "ATATAT": 0.1025079838037165,
+          "ATTAAT": 0.19312339004785095,
+          "ATTTAT": 0.1751744229309751
+        }
+      },
+      "targets": 16200,
+      "means": {
+        "pre_one": 2.1381219432051815,
+        "pre_full": 2.161125228909093,
+        "random_one": 2.1894345553856858,
+        "random_full": 2.260749585994945,
+        "history_pre": -0.023003285703911632,
+        "history_random": -0.07131503060925887,
+        "interaction": 0.04831174490534723,
+        "transfer_one": 0.05131261218050467,
+        "transfer_full": 0.09962435708585189
+      },
+      "wins": {
+        "history_pre": 3,
+        "history_random": 1,
+        "interaction": 5,
+        "transfer_one": 6,
+        "transfer_full": 5
+      }
+    }
+  },
+  "fits": {
+    "ATAAAT": {
+      "table": "adb68f9d96c166c5e3f8690a538389d7d292db8dd5bbeb5b1175beb9c8284f48",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATAAAT",
+        "corpus_sha256": "8418de0afd33804cfbcb09f25087ab9826caffd01c413b6f91e3af947ce11cad",
+        "vocabulary_sha256": "0f0c7dc6e55fcccf8b35ba4143ce4467fc1417a4ce5acf64143721e023d05f0f",
+        "train_rows": 176302,
+        "test_rows": 66442
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 32.47549838399999,
+          "rank_hashes": [
+            "575b30ea7598b20f52008c01f6587a08bf54ac18b8daf2bd0bbb4fd76f05cd88",
+            "575b30ea7598b20f52008c01f6587a08bf54ac18b8daf2bd0bbb4fd76f05cd88"
+          ],
+          "encoder_change": 0.010466806590557098,
+          "peak_bytes": 635483648,
+          "checkpoint": "e81694c068361a1161450a29da086db4d6aa4f748f521c4d02f3e1502e13615d"
+        },
+        "pre_full": {
+          "seconds": 34.342896032,
+          "rank_hashes": [
+            "3d9bc74078223485b944a8a6642cbef7880f035a00f0dfaf7700724ad8a45ee0",
+            "3d9bc74078223485b944a8a6642cbef7880f035a00f0dfaf7700724ad8a45ee0"
+          ],
+          "encoder_change": 0.007812343537807465,
+          "peak_bytes": 3458485760,
+          "checkpoint": "492b6ab7aa5d5e1405d89c511cddd4072f27536251a1d745dbd2623b94f48040"
+        },
+        "random_one": {
+          "seconds": 31.424995303000003,
+          "rank_hashes": [
+            "910cd85e187f4f7b5953af1d50d037b4090729584fde7a6458d0d6307b613959",
+            "910cd85e187f4f7b5953af1d50d037b4090729584fde7a6458d0d6307b613959"
+          ],
+          "encoder_change": 0.008220329880714417,
+          "peak_bytes": 635483648,
+          "checkpoint": "89a40e578b4bd9ea4a79f06edec6b14c453ff15fcb3cafd092f382590e3fb687"
+        },
+        "random_full": {
+          "seconds": 34.566382094000005,
+          "rank_hashes": [
+            "4fc73cc451e7832d917c25bc33e98462cf4b59b8ddd30fa2450479231c49834d",
+            "4fc73cc451e7832d917c25bc33e98462cf4b59b8ddd30fa2450479231c49834d"
+          ],
+          "encoder_change": 0.008073762059211731,
+          "peak_bytes": 3458485760,
+          "checkpoint": "10d434764018577f9792a06eeb7c63fad814fde3f0576ade0356ef6151fbe15e"
+        }
+      }
+    },
+    "ATACAT": {
+      "table": "1f41d8112443e92f6ae15df639e215084cc9f56201ced5227873330bf579d73a",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATACAT",
+        "corpus_sha256": "0a6658ef36c7aa450c248fcf0b6221f272af32d80e6e4c072e859655eb3136d9",
+        "vocabulary_sha256": "7f6c0ab77ae7f7674f6e4a07d6bd8238d91e159de72338216e9950be5ab4d4ee",
+        "train_rows": 207999,
+        "test_rows": 31090
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 30.97342741700004,
+          "rank_hashes": [
+            "9a5b08fdb8ae7ff94e08fab199229664ae771e57b62000f7cb14c049cc869d46",
+            "9a5b08fdb8ae7ff94e08fab199229664ae771e57b62000f7cb14c049cc869d46"
+          ],
+          "encoder_change": 0.012622252106666565,
+          "peak_bytes": 636640256,
+          "checkpoint": "1d8af0f6f735d0e26599457ebe5162960258ace763852ce231692536d465b8e4"
+        },
+        "pre_full": {
+          "seconds": 32.780611325999985,
+          "rank_hashes": [
+            "0f331f2ad56b1fbdc9541742649daf4597a564497c4c3a69fe64d2d2df7d4498",
+            "0f331f2ad56b1fbdc9541742649daf4597a564497c4c3a69fe64d2d2df7d4498"
+          ],
+          "encoder_change": 0.011443965137004852,
+          "peak_bytes": 3458652672,
+          "checkpoint": "3eefaa084e2087924ef3aa9da9770a04024efbaddb47deaa2eb017aaa3cc769d"
+        },
+        "random_one": {
+          "seconds": 31.335695476000012,
+          "rank_hashes": [
+            "00974d4d945ab9a920194723e4da0bb0e26887cc1d08f7c71054a9b6ef7c2b4d",
+            "00974d4d945ab9a920194723e4da0bb0e26887cc1d08f7c71054a9b6ef7c2b4d"
+          ],
+          "encoder_change": 0.007249064743518829,
+          "peak_bytes": 636640256,
+          "checkpoint": "5de379a5545d1269d45be2fb5326ab739843578bda0aced6f55a87c5df4bce9b"
+        },
+        "random_full": {
+          "seconds": 33.15395795899997,
+          "rank_hashes": [
+            "2425469ccd13196e0fb0e46c56e63f19e3409f2aafebe01cef10860977052a3c",
+            "2425469ccd13196e0fb0e46c56e63f19e3409f2aafebe01cef10860977052a3c"
+          ],
+          "encoder_change": 0.008658166974782944,
+          "peak_bytes": 3458652672,
+          "checkpoint": "9a27c405d7af1aeead59aad8e095a5942d92ee64f1769e287c2fe64d81b63df3"
+        }
+      }
+    },
+    "ATAGAT": {
+      "table": "4630ebf29a48c7427b0635494b370ab6583f5dcb448196e0169cbb91e048cb9e",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATAGAT",
+        "corpus_sha256": "a385b14b5bbe82c907fbf84400a97a9dccc377d889dbc4b53ce0facc781b7a1a",
+        "vocabulary_sha256": "ead8c84295ffd7be550a58e4bb95d14ff61c0eae8704c6ed511d2cfee5e255c9",
+        "train_rows": 98787,
+        "test_rows": 24060
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 31.121612964999997,
+          "rank_hashes": [
+            "6777a5bdd784372d68b4b0a2d39321db0541ece18c1682a1059df5b7a5e54bef",
+            "6777a5bdd784372d68b4b0a2d39321db0541ece18c1682a1059df5b7a5e54bef"
+          ],
+          "encoder_change": 0.012479148805141449,
+          "peak_bytes": 630851072,
+          "checkpoint": "abd7c9e6aa7d264da3d18fd24bffa046d3c178b80ed64ba47dcb60cb35a56817"
+        },
+        "pre_full": {
+          "seconds": 33.90966148199999,
+          "rank_hashes": [
+            "24d03c06759cce657f2af976c364532e7527ee47cdb87793860ff6e81ec20153",
+            "24d03c06759cce657f2af976c364532e7527ee47cdb87793860ff6e81ec20153"
+          ],
+          "encoder_change": 0.010625690221786499,
+          "peak_bytes": 3451362816,
+          "checkpoint": "cc2eccf6e8b362716288c55b752b75a9311cc3819e8122abd04c8b813aecb529"
+        },
+        "random_one": {
+          "seconds": 30.824599595999985,
+          "rank_hashes": [
+            "039bf91ed887514255b2389c763e1dedec8feb0e6f5197b06a5e24db64f452ca",
+            "039bf91ed887514255b2389c763e1dedec8feb0e6f5197b06a5e24db64f452ca"
+          ],
+          "encoder_change": 0.006651449948549271,
+          "peak_bytes": 630851072,
+          "checkpoint": "b920693b6b094248be4e087c48b27da9275b23ba9719ea1a590ecc263bf15c22"
+        },
+        "random_full": {
+          "seconds": 34.552172396999936,
+          "rank_hashes": [
+            "f0567e3beb63b9e74172ab8d2a1cd439b827dd9417ed5bf25d431cb7a7f5c801",
+            "f0567e3beb63b9e74172ab8d2a1cd439b827dd9417ed5bf25d431cb7a7f5c801"
+          ],
+          "encoder_change": 0.009305756539106369,
+          "peak_bytes": 3451362816,
+          "checkpoint": "57ea44a2bd7a296c6e86733a00614dbc71c9a168b11669645efc224a77db0ee4"
+        }
+      }
+    },
+    "ATATAT": {
+      "table": "a49625e667be673d8488b4700b60cf36ea56a9c54b5d836ff8d0c2cfe59e4f8e",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATATAT",
+        "corpus_sha256": "7ea1dce3ad913393d0f7c322b8b86be7f9c12ddddd669fe940d0daf56c18f2bc",
+        "vocabulary_sha256": "54936f66ffc0ea640a544a1a5ecb1529d87729b527ecb3a024588439053c3e4c",
+        "train_rows": 156252,
+        "test_rows": 35993
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 32.976502721999964,
+          "rank_hashes": [
+            "c3cf984a266312f08cf6582ca6ec35766f220daa9372849f33fecf180a71c0b8",
+            "c3cf984a266312f08cf6582ca6ec35766f220daa9372849f33fecf180a71c0b8"
+          ],
+          "encoder_change": 0.010696444660425186,
+          "peak_bytes": 634390016,
+          "checkpoint": "1e94cdd5edbdf823692d3b0a3f5af3628945b575b781170833fa1e3694883695"
+        },
+        "pre_full": {
+          "seconds": 35.187872100999925,
+          "rank_hashes": [
+            "b35dce7cbbd06c13aac6487646c535e8e2645435d1d86c0fa2858e6b1979da12",
+            "b35dce7cbbd06c13aac6487646c535e8e2645435d1d86c0fa2858e6b1979da12"
+          ],
+          "encoder_change": 0.009987503290176392,
+          "peak_bytes": 3455180288,
+          "checkpoint": "631e528d21b59e50cafbe5f75f5acaa1d0b702b292d790dc7e8792b85ddebfaa"
+        },
+        "random_one": {
+          "seconds": 31.87588261799999,
+          "rank_hashes": [
+            "1e59c42de377563118aa806c35a7dcf38b0c05d108cd468fb0195a75c7f6cbe8",
+            "1e59c42de377563118aa806c35a7dcf38b0c05d108cd468fb0195a75c7f6cbe8"
+          ],
+          "encoder_change": 0.007891475223004818,
+          "peak_bytes": 634390016,
+          "checkpoint": "93162dbddd5b60bd2e5b43dd0e23a952712c1b80a80c246080b9df8443b3d4c3"
+        },
+        "random_full": {
+          "seconds": 34.663939081999956,
+          "rank_hashes": [
+            "dd22bdf19a91d6afbe685943d7f00f240adf789f36d4cfc592a4f9a7b2e8728f",
+            "dd22bdf19a91d6afbe685943d7f00f240adf789f36d4cfc592a4f9a7b2e8728f"
+          ],
+          "encoder_change": 0.010220532305538654,
+          "peak_bytes": 3455180288,
+          "checkpoint": "a4e8ef26c87b4d5d6b7fafdba07420fc614fcad2dcd75b95396ceb01bdd55faf"
+        }
+      }
+    },
+    "ATTAAT": {
+      "table": "2a964c56a621a1416243e99f4efde2c81e49e69c86b5c7cd8b0c1611cd56bc4b",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATTAAT",
+        "corpus_sha256": "b6b197a654d36eba8cda797bd02e6ed339bd01e138b7bbe3e8b99736b8bdea58",
+        "vocabulary_sha256": "3cddb6f595d841e267a72ce2732753abceb77098f67e06b5c0facc75840a9aed",
+        "train_rows": 169905,
+        "test_rows": 35375
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 31.305214459000013,
+          "rank_hashes": [
+            "cbec442b4efeb6737da239c6b7ae9cdc7712137fc97ace3191cb1b46efdbc2cc",
+            "cbec442b4efeb6737da239c6b7ae9cdc7712137fc97ace3191cb1b46efdbc2cc"
+          ],
+          "encoder_change": 0.010203851386904716,
+          "peak_bytes": 634705408,
+          "checkpoint": "b5fa5a019eed114caf5803de7972cbae077b4d0d958e79b19383489b4e981924"
+        },
+        "pre_full": {
+          "seconds": 32.95070255899998,
+          "rank_hashes": [
+            "53800e51b614bb11360dec45d131289278a267a38fd3652a4295fab496b9d168",
+            "53800e51b614bb11360dec45d131289278a267a38fd3652a4295fab496b9d168"
+          ],
+          "encoder_change": 0.010616779327392578,
+          "peak_bytes": 3455524864,
+          "checkpoint": "d0f3f2b42ce4cb8c860bf6720704ecfa59436ca2918c1b7f6dd21d52e6979e6a"
+        },
+        "random_one": {
+          "seconds": 31.783252702000027,
+          "rank_hashes": [
+            "0e0936ec03d1fab68d72542386c7cdd625692668a2ce188da7b18f92310edf6d",
+            "0e0936ec03d1fab68d72542386c7cdd625692668a2ce188da7b18f92310edf6d"
+          ],
+          "encoder_change": 0.00794017594307661,
+          "peak_bytes": 634705408,
+          "checkpoint": "69011683b80bd93ed970a349f1e0a25ab179e947acadb7538c6142c0239e1129"
+        },
+        "random_full": {
+          "seconds": 35.276441827999975,
+          "rank_hashes": [
+            "dd71468ddd1257c3f505dae62f26caf5858c6484bb2e16f1bf594a775ddd017e",
+            "dd71468ddd1257c3f505dae62f26caf5858c6484bb2e16f1bf594a775ddd017e"
+          ],
+          "encoder_change": 0.010659055784344673,
+          "peak_bytes": 3455524864,
+          "checkpoint": "48fbe223594a4a8ccc07bedd62a62bfd00050a75958b1dc26ee75c1b3bfb9772"
+        }
+      }
+    },
+    "ATTTAT": {
+      "table": "ff5c8e40717e30dbd44f9e41ce05fe7f0594ab8c6f741c5196490ab16604977a",
+      "code": "7cc14d5294fa178f34042fb2bc80b247af68ae33e6062711b5f869a264f370df",
+      "source": {
+        "fold": "ATTTAT",
+        "corpus_sha256": "752bec67e372d5531e9d82cbcf69138dee7d277410760a132a097f018b2fa555",
+        "vocabulary_sha256": "17aa1f662c657bf2438a532df3f00198e0f7c9ba2b74c62eca5a9b755cfd0aa8",
+        "train_rows": 207990,
+        "test_rows": 22087
+      },
+      "nodes": [
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 0
+        },
+        {
+          "device": "NVIDIA A10G",
+          "torch": "2.5.1+cu124",
+          "transformers": "4.46.3",
+          "cuda": "12.4",
+          "nccl": [
+            2,
+            21,
+            5
+          ],
+          "rank": 1
+        }
+      ],
+      "arms": {
+        "pre_one": {
+          "seconds": 32.394534926000006,
+          "rank_hashes": [
+            "8b06dabf5f33d05f4f7207d6ed842c242eed0ded7e707e12da917c42c591678c",
+            "8b06dabf5f33d05f4f7207d6ed842c242eed0ded7e707e12da917c42c591678c"
+          ],
+          "encoder_change": 0.013691410422325134,
+          "peak_bytes": 636656128,
+          "checkpoint": "e40f7bcbce0aed112737f0bc0ae3c119cdd8db848e52f5b4ff6aca38f0e95e85"
+        },
+        "pre_full": {
+          "seconds": 33.33774406500004,
+          "rank_hashes": [
+            "a90683705bbef486e1829b70032d1d094c54daca4761fbc45c2511471fcc2f34",
+            "a90683705bbef486e1829b70032d1d094c54daca4761fbc45c2511471fcc2f34"
+          ],
+          "encoder_change": 0.010017182677984238,
+          "peak_bytes": 3458668544,
+          "checkpoint": "62c7e61e65986fb5d2c4a2b16e8adab23594c6db5c2298d0a8344c5fd47a9c64"
+        },
+        "random_one": {
+          "seconds": 31.97100707499999,
+          "rank_hashes": [
+            "eb4914c3e2abb6f5a6d27ed62be9bcbbe5f14da12619484afe8ab4d90426d7f2",
+            "eb4914c3e2abb6f5a6d27ed62be9bcbbe5f14da12619484afe8ab4d90426d7f2"
+          ],
+          "encoder_change": 0.006817026063799858,
+          "peak_bytes": 636656128,
+          "checkpoint": "4c6053bcf7ffade0cd26c5c92b6bc547bb5e41a3d7d06020347ec5841b663368"
+        },
+        "random_full": {
+          "seconds": 34.64389735200007,
+          "rank_hashes": [
+            "0c1d7fccc5032ae090d1b4039e29f16870c02fb451d0599da7a7512f928d4588",
+            "0c1d7fccc5032ae090d1b4039e29f16870c02fb451d0599da7a7512f928d4588"
+          ],
+          "encoder_change": 0.00688738701865077,
+          "peak_bytes": 3458668544,
+          "checkpoint": "9f75a1914854a3019ffbd143a8135cfd7e752105079cb8c2e7765130672d85e8"
+        }
+      }
+    }
+  }
+}

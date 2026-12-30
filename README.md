@@ -1,15 +1,14 @@
-# vlrtools
+# A transformer with one preceding repeat outperforms a full-history count model on sea lamprey immune receptors
 
-A reproducible pipeline from PacBio long reads to module tokens for lamprey VLRB
-repertoires, and the two pre-registered checks that decide whether the repertoire is
-worth modelling.
+[Reproduction guide](REPRODUCE.md) · [Prediction task](paper_workspace/figures/context_design.pdf) · [Per-animal results](paper_workspace/figures/context_gain.pdf)
 
-Lamprey antigen receptors are built by copying short modules out of a genomic cassette
-library and stacking them, so a receptor is naturally a short sequence of module tokens,
-not a long sequence of residues. Zia et al. (Front Immunol 2024;15:1427075)
-sequenced six larvae and describe the pipeline that turns reads into annotated modules,
-but do not release it. This is an implementation of that description, Every point where the paper is silent is
-marked, and none of them is guessed.
+The planned comparison found little average benefit from earlier repeats once the transformer could see the previous one. In a post hoc comparison, this transformer outperformed a count model with access to all preceding repeats for all six larvae at each of three seeds. The mean difference was 0.214 bits per target (13.8% lower perplexity). Both models knew the receptor layout, upstream labels and target position. The transformer trained on all variable positions and the count model on positions two onward.
+
+Run `python -m context_study.replay` with Python and NumPy to check the saved losses offline. The original experiments below addressed a different question.
+
+## Original pipeline and archive
+
+The original pipeline processes PacBio long reads from [Zia et al. (2024)](https://doi.org/10.3389/fimmu.2024.1427075) into module labels. CONTRACT.md and DEVIATIONS.md describe its definitions and changes. For the context study use the revised vocabulary rule in REPRODUCE.md.
 
 ## Install
 

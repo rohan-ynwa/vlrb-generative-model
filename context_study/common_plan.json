@@ -1,0 +1,11 @@
+{
+  "purpose": "Post hoc sensitivity to variable-repeat clustering. Original six-fold results known.",
+  "threshold": 0.75,
+  "slot": "LRRv",
+  "reason": "The modal variable-repeat threshold. Change only variable labels, leaving the other slot assignments and four-animal clustering sets unchanged.",
+  "fold_changed": "ATAGAT",
+  "validation": "ATATAT",
+  "training": "Rebuild before within-animal deduplication. Require byte reproduction of the original corpus under its own threshold. Reuse verified original fits only for byte-identical inputs. Unchanged network, optimiser and three seeds 0, 1, 2. Retune count smoothing inside each outer split.",
+  "primary": "T1 minus Tfull on private j>=3 targets, averaged within animal then equally across all six. Retain original 1% perplexity criterion. Report seed and animal variation, T0 minus T1, matched count gains, unknown rates and sequence membership changes.",
+  "secondary": "Shared versus private targets, familiar and new prefixes. Restrict the changed fold to the intersection of retained private read ID and position to assess composition. This cannot isolate a biological effect. The original analysis remains primary."
+}
