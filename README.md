@@ -131,3 +131,9 @@ large to deposit here.
 The tokenised corpora and the raw reads. Reads are at SRA accession SRR29656293. The
 corpora are archived with the dataset deposit and not here, because they
 are larger than the code by two orders of magnitude.
+
+## Citation and license
+
+Use [CITATION.cff](CITATION.cff) to cite the software. The [MIT license](LICENSE)
+covers the original source code in this repository. It does not relicense
+the sequencing data, third-party materials, figures or manuscript.

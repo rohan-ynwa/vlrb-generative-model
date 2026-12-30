@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its analysis scripts, please cite this release."
+title: "VLRB context modeling in sea lamprey immune receptors"
+type: software
+authors:
+  - given-names: Rohan
+    family-names: Adla
+    affiliation: Carnegie Mellon University
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/rohan-ynwa/vlrb-generative-model"
+abstract: >-
+  This software compares how well transformers and count models predict
+  the next variable repeat in sea lamprey VLRB sequences. It includes
+  the analysis scripts, per-target scores and an offline check of the
+  held-out comparisons across six larvae from SRA run SRR29656293.
+keywords:
+  - VLRB
+  - sea lamprey
+  - immune repertoires
+  - sequence modeling
+  - transformers
